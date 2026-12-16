@@ -1,0 +1,142 @@
+/* Keep the basic actions within reach and move detailed diagnostics into a separate dialog. */
+[hidden],button[hidden]{display:none!important}
+#accessRow,#labTools,.diagActions,#noteForm{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#accessRow,#labTools{margin-top:7px}
+#accessRow button,#labTools button,#journal{font-size:12px;line-height:1.4;padding:6px 8px}
+#accessRow button,#labTools button{color:#b9cfdf;border-color:#344558;background:#192837}
+#labTools button:first-child,#lessonPhase{color:var(--a)}
+#difficulty{display:flex;gap:3px;background:#0b141e;border-radius:10px;padding:3px;margin:7px 0;font-size:13px}
+#difficulty button{flex:auto;padding:5px 2px;color:#b2c2d0}#difficulty [aria-pressed=true]{background:#1c4240;color:var(--a)}
+#labdeck #sectionTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 14px}
+#labdeck #sectionTabs button{margin:0;font-size:13px;padding:7px 1px}
+#labdeck #sectionTabs button[aria-pressed=true]{background:var(--a);color:#102932}
+#labdeck #sectionTabs button:not([aria-pressed=true]):hover{background:#35495c}
+#labdeck #internal #piece{max-width:100%}
+#labdeck #internal #pieces{scrollbar-width:thin}
+#labdeck .sectionAngles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#labdeck .sectionAngles label{margin:0 0 6px;font-size:13px}#labdeck .sectionAngles output{font-variant-numeric:tabular-nums}
+#labTools button{flex:auto}
+#labdeck #startLab,#copy button.primary{background:var(--a);color:#092322;font-weight:650}
+#labdeck .return{background:#233646;color:#cce5ed}
+#labdeck #sectionReset{display:block;color:var(--a);font-size:12px;min-height:20px}
+#labdeck #status{color:#b3ded7;min-height:24px}
+dialog[data-kind]{padding:20px 24px;width:min(760px,95vw);max-height:89dvh;overflow:auto}
+dialog[data-kind=review]{width:min(940px,95vw)}
+dialog[data-kind=seed]{max-width:460px}
+dialog[data-kind=storage]{width:min(490px,95vw)}#copy .saveDanger{margin-top:12px;padding-top:12px;border-top:1px solid #3c4755}
+#copy .saveDanger .row{flex-wrap:wrap}#copy #clearSave,#copy #confirmClear{color:#ffb5a9;background:#3a2329;border:1px solid #854b4d}
+#copy #confirmClear:hover,#copy #clearSave:hover{background:#602e36}#copy #clearConfirm b{color:#ffc7ba}#copy #feedback{color:var(--a)}
+#copy .careActions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin:10px 0}
+#copy .careActions>div{border:1px solid #324353;background:#101b27;padding:10px 12px;border-radius:10px}
+#copy .careActions button{margin:0 0 6px;padding:6px 10px}#copy .careActions small{display:block;color:#afc2d3;line-height:1.6}
+#copy .careActions small:last-child{color:var(--a);margin-top:4px}#copy .careActions button:disabled~small:last-child{color:#b6c1ce}
+dialog[data-kind] #copy{white-space:normal;color:#c1d1df;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+dialog[data-kind] h3{font-size:15px;color:#e0effb;margin:15px 0 5px}
+dialog[data-kind] label{display:block;font-size:12px;color:#9fbacf;min-width:0}
+dialog[data-kind] :is(select,input){min-width:0;width:100%;box-sizing:border-box;display:block;border:1px solid #364d60;background:#0c1721;color:#edf7ff;font:inherit;font-size:14px;padding:9px;border-radius:7px;margin:5px 0}
+#copy .instrument-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}
+#copy .instrument-grid button,#copy .diagActions button,#copy #noteForm button{margin:0;padding:8px}
+#copy .diagActions,#copy #noteForm{margin:6px 0}
+.diagPair,.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#instrumentThermal{white-space:pre-line;color:#b9d7da;font-variant-numeric:tabular-nums;align-self:end;padding:5px 0;font-size:13px}
+.diagOutput{border-radius:10px;padding:12px;background:#12312e;color:#b4ffe8;border-left:3px solid var(--a)}
+#noteForm input,.diagActions input{flex:1 1 150px}
+#hypothesisForm{border-block:1px solid #364552;padding:10px 0;margin:10px 0}
+.events{list-style:none;padding:0;margin:5px 0;overflow:auto;max-height:30dvh;scrollbar-width:thin}
+.events li{display:grid;grid-template-columns:78px 1fr;gap:4px;font-size:13px;padding:8px 0;border-bottom:1px solid #2a3947}
+.events li small{color:#8faac1}.events li[data-kind=hypothesis] small,.events li[data-kind=measure] small{color:var(--a)}
+.events li[data-kind=damage] small,.events li[data-kind=blocked] small{color:#ffbf79}
+.review-grid>div{min-width:0}.review-grid .events{max-height:42dvh}
+.review-grid>div:only-child{grid-column:1/-1}
+.review-grid>div>small{display:block;line-height:1.65;font-variant-numeric:tabular-nums}
+.review-grid>div>small+small{color:#a0d9c9;margin-top:3px}
+#evidenceFeedback{margin:8px 0 14px;line-height:1.65}
+#comparison .events li{grid-template-columns:80px minmax(0,1fr)}
+#comparison .events span{overflow-wrap:anywhere}
+@media(max-width:650px){dialog[data-kind]{padding:14px}.diagPair,.review-grid{grid-template-columns:1fr;gap:3px}#copy .instrument-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#labTools button{padding:9px 6px}}
+/* Give the viewport and tray their own rows. Part lists may scroll without resizing the camera. */
+#partRow.guided{margin:0 0 4px}#lessonPhase{letter-spacing:.08em}#quickStep{margin-top:8px;background:#1d3041;color:#c6e2ef}
+#partRow.guided~#note{margin:12px 0;padding:10px 12px;border-left:2px solid #3a786f;background:#101d29;line-height:1.7;border-radius:5px}
+#partRow.guided~#boot{margin-top:auto}
+body:not(.gallery) #keys{align-content:start}
+#modulePick{flex:1}#hint{flex:none}#bins{overflow:auto}#bins button:disabled{opacity:.65}
+body:not(.gallery) #bins button:disabled{display:inline-flex;cursor:default}
+body:not(.gallery) :is(aside,#labdeck){scrollbar-width:thin;scrollbar-color:#405569 transparent}
+@media(min-width:901px){
+ body:not(.gallery){display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;min-height:480px}
+ body:not(.gallery) main{grid-template-rows:minmax(0,1fr);min-height:0;margin-block:12px 0}
+ body:not(.gallery) :is(section,aside,#labdeck){min-height:0}
+ body:not(.gallery) main #stage{min-height:0;max-height:none}
+ body:not(.gallery) .tray{height:104px;flex:none;padding-block:10px}
+ body:not(.gallery) :is(aside,#labdeck){overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+ body:not(.gallery) aside>*{flex:none}
+ body:not(.gallery) aside #keys{flex:1 1 210px;min-height:100px;max-height:300px;overflow-y:auto;margin-bottom:9px}
+ body:not(.gallery) footer{padding-block:10px;min-height:38px}
+}
+@media(max-width:900px){body:not(.gallery) aside #keys{height:220px;max-height:220px}body:not(.gallery) .tray{height:100px}body:not(.gallery) #stage{flex:none}}
+#trayTip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;text-align:center;padding:0 8px;color:#9fbfce}
+.tray .line b,#count{flex:none}#bins button[data-part]{touch-action:none;user-select:none;cursor:grab}#bins button.carrying{opacity:.52}
+#carriedPart{position:fixed;pointer-events:none;z-index:30;transform:translate(-50%,-135%);background:#122435ee;box-shadow:0 4px 12px #0005;border:1px solid #92bbd9;border-radius:8px;color:#fff;padding:7px 12px;white-space:nowrap}
+#carriedPart.ready{color:#08221a;background:#71efcb}#seatTarget,#pickMarkers{position:absolute;pointer-events:none;z-index:3}
+#seatTarget{box-sizing:border-box;width:var(--diameter);height:var(--diameter);border:2px dashed #8cfadd;transform:translate(-50%,-50%);background:#0b3a3966;border-radius:50%;box-shadow:0 0 0 3px #041b2980}
+#seatTarget:after,#pickMarkers i{content:"";position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#0e2739aa;box-shadow:0 0 0 1px #07111a}
+#seatTarget:after{width:6px;height:6px;left:50%;top:50%;background:#98ffe7}#seatTarget.ready{background:#54ffd589;border-style:solid}
+#pickMarkers{inset:0}#pickMarkers i{width:12px;height:12px;border:2px solid #8dffe0}#pickMarkers i.probe{width:9px;height:9px;border:1px solid #b3d3e3}
+#view.placing .target,#view.placing>div:not([id]),.closeup #pickMarkers,.closeup #seatTarget{display:none!important}
+#view.placing{cursor:crosshair}#view.placing canvas{cursor:crosshair}
+body:not(.gallery) #bins{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#577087 transparent}
+body:not(.gallery) #bins button{flex:0 0 auto}body:not(.gallery) #bins button:not(:disabled){background:#18352f}
+/* The tray keeps its height when empty, so removing an item never resizes the camera. */
+body:not(.gallery) .tray{height:144px;padding:10px 14px}
+body:not(.gallery) #bins{gap:8px;height:100px;max-height:100px;margin-top:4px;align-items:flex-start;padding:2px 0 5px}
+body:not(.gallery) #bins button[data-part]{flex-direction:column;gap:2px;min-width:108px;padding:4px 7px;border-radius:10px;line-height:18px;font-size:12px;background:radial-gradient(ellipse at 50% 35%,#324453,#152231 80%);border:1px solid #385066;color:#e1eef5;white-space:nowrap}
+body:not(.gallery) #bins button[data-part]:not(:disabled):is(:hover,:focus-visible,.carrying){border-color:#71efcb;color:#90ffe3;background-color:#163930}
+body:not(.gallery) #bins button[disabled]{opacity:.6}#bins button canvas{display:block;width:94px;height:53px;pointer-events:none}#bins button span{pointer-events:none}
+#carriedPart{display:flex;align-items:center;gap:8px;transform:translate(-50%,-116%);border-radius:12px;padding:5px 11px}
+#carriedPart canvas{width:76px;height:43px;background:#152535;border-radius:7px}
+#tags{gap:7px;line-height:18px;font-size:12px;padding:8px 10px;color:#c9d7df}
+#tags .spotIcon{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;box-shadow:0 0 0 3px #6ef2cd18}
+#tags[aria-pressed=true] .spotIcon{background:#71efcb;box-shadow:inset 0 0 0 2px #183632,0 0 8px #6ef2cd80}
+#tagStatus{color:inherit;font-weight:650}#pickMarkers i.probe{width:12px;height:12px;background:#123d47b8;border:1.6px solid #a3ffe6;box-shadow:0 0 0 2px #08121bae}
+#pickMarkers i.vacant{background:#0d263ac0;border-color:#94d8ff}
+@media(max-width:1120px){#gesture{display:none}}
+@media(max-width:900px){.bar{left:9px;gap:4px}.bar #tags{margin-right:auto;padding:6px 8px;gap:5px}body:not(.gallery) .tray{height:135px;padding:8px 10px}body:not(.gallery) #bins{max-height:93px}body:not(.gallery) #bins button[data-part]{min-width:94px;padding:3px 5px}#bins button canvas{width:84px;height:47px}}
+@media(max-width:380px){#tagStatus{display:none}.bar .row button{font-size:12px;gap:3px;padding:6px}}
+/* Language, help and the tour stay accessible in the showroom. */
+header .appTools{display:flex;align-items:center;gap:4px;margin-left:auto;pointer-events:auto;white-space:nowrap}
+header .appTools button,header .appTools select{font-size:13px;padding:7px 10px;min-height:36px;gap:6px}
+header .appTools #guideTour{color:var(--a)}header .appTools select{color:#e9f4ff;background:#112332;border-color:#385064}
+body.gallery .appTools{border:1px solid #324453;border-radius:12px;background:#0c1723ed;padding:4px}
+body.gallery .appTools :is(#history,#saves){display:none}
+html:lang(en) #bins:empty:before{content:"Removed parts and screws appear here"}
+html:lang(en) #rail button{line-height:1.28;overflow-wrap:anywhere}html:lang(en) #rail{width:106px}html:lang(en) #rail button{width:98px;font-size:11px}
+html:lang(en) :is(#bootPanel,.guide,aside,#labdeck,#hand,.target,#copy){overflow-wrap:anywhere}
+html:lang(en) #keys button{white-space:normal;text-align:left}html:lang(en) #labTools{flex-wrap:wrap}
+html:lang(en) #designPanel select{max-width:55%}html:lang(en) #designPanel .paintGrid{column-gap:10px}
+html:lang(en) #view .target{max-width:min(44%,245px);white-space:normal;font-size:12px;line-height:1.25}
+html:lang(en) #bootPanel .line{flex-wrap:wrap}html:lang(en) #labdeck #sectionTabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:lang(en) #labdeck #sectionTabs button{line-height:1.25;white-space:normal}
+@media(min-width:961px){html:lang(en) body{padding-left:106px}html:lang(en) body.gallery header{left:106px}body.gallery.editing header{right:350px}}
+@media(max-width:960px){html:lang(en) #rail{width:186px}html:lang(en) #rail button{font-size:13px;width:100%}body header .appTools{gap:2px}header .appTools button,header .appTools select{font-size:12px;padding:6px 7px;min-height:34px}}
+@media(max-width:660px){header .appTools button:is(#history,#help){font-size:0;gap:0}header .appTools #guideTour span{display:none}body:not(.gallery) header strong{font-size:0;gap:0}body:not(.gallery) header strong em{display:none}body:not(.gallery) header strong svg{margin:0}header .appTools select{max-width:79px}html:lang(en) #tags{font-size:11px}html:lang(en) #designPanel .paintGrid label{font-size:12px}html:lang(en) #labdeck .sectionAngles{gap:6px}html:lang(en) #labdeck .sectionAngles label{font-size:11px}}
+@media(max-width:430px){body header{padding-inline:8px}body.gallery header strong{font-size:15px;padding:3px}body.gallery header strong svg{display:none}header #menuButton{font-size:12px;padding:6px}header .appTools button{padding:6px}body.gallery .appTools{padding:2px}html:lang(en) body:not(.gallery) #menuButton{font-size:11px}}
+@media(max-width:365px){body header strong{display:none}body.gallery header .appTools{margin-left:auto}}
+/* The guide never dims or disables the workbench during practice. */
+#lab-tour{position:fixed;inset:0;z-index:100;pointer-events:none;color:#ecf5ff;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+#lab-tour[data-step="-1"]{background:#030d1726;pointer-events:auto}
+#tourSpot{position:fixed;border:2px solid #70ffda;border-radius:12px;box-shadow:0 0 14px #5aebc755;pointer-events:none}
+#tourCard{pointer-events:auto;position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(485px,calc(100vw - 26px));max-height:min(57dvh,525px);overflow:auto;padding:12px 19px 16px;overscroll-behavior:contain;border:1px solid #426278;border-radius:17px;background:linear-gradient(140deg,#173143,#0e1a27 75%);box-shadow:0 16px 48px #0008}
+#lab-tour[data-step="-1"] #tourCard:not(.moved){top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:90dvh}
+#tourCard.above:not(.moved){top:max(16px,env(safe-area-inset-top));bottom:auto}
+#tourCard h2{margin:7px 0;font-size:21px;color:#fff;line-height:1.32}#tourCard p{margin:9px 0;color:#dae7f2}
+#tourCard .tourLine{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#tourCard .tourLine:first-of-type{color:var(--a);font:12px monospace;letter-spacing:.05em}
+#tourCard button{font-size:13px;min-height:36px;padding:6px 11px;background:#21384b;color:#e1f0fc}#tourCard button:focus-visible,#tourDrag:focus-visible{outline:2px solid #8cffdb;outline-offset:2px}
+#tourCard #tourLang,#tourNext,#tourStart{margin-left:auto}#tourCard #tourExit{font-size:20px;padding:0 10px;background:transparent}#tourCard :is(#tourNext,#tourStart,#tourResume){background:#78f1cf;color:#07221b;font-weight:700}
+#tourCard :is(#tourLater,#tourSkip){background:none;color:#b1c8d7;padding-left:0}#tourCard #tourFeedback{color:#95b6cd;font-size:12px}#tourCard[data-done=true] #tourFeedback{color:#7df3d0}
+#tourCard .tourLine:last-child{margin-top:11px}
+#tourDrag{cursor:grab;touch-action:none;user-select:none;padding:7px 0 8px;color:#acccdf;font-size:12px;letter-spacing:.04em;border-bottom:1px solid #365269;margin-bottom:8px}
+#tourDrag:active{cursor:grabbing}#tourCard .tourOptions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}#tourCard .tourOptions button{background:none;color:#9bb8ca;font-size:11px;padding:2px 0;min-height:28px;text-decoration:underline;text-underline-offset:3px}
+ #lab-tour[data-collapsed=true] #tourSpot{display:none}#lab-tour[data-collapsed=true] #tourCard{left:auto;right:12px;bottom:10px;top:auto;transform:none;width:min(390px,calc(100vw - 24px));max-height:200px;border-radius:12px;padding:8px 13px}
+ #lab-tour[data-collapsed=true] #tourDrag{padding:2px 0 4px;margin-bottom:3px;font-size:11px}#tourCompactTitle{display:block;color:#c1d8e7;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lab-tour[data-collapsed=true] #tourCard .tourLine{margin-top:6px}#lab-tour[data-collapsed=true] #tourLeave{font-size:11px;padding:4px 6px;color:#adc5d5;background:none}
+ body:has(#stage.closeup) #lab-tour[data-collapsed=true] #tourCard:not(.moved){bottom:auto;top:74px}
+ @media(max-width:600px){#tourCard{padding:8px 14px 12px;font-size:13px;max-height:53dvh}#tourCard h2{font-size:18px}#tourCard button{padding:5px 9px}#tourCard .tourLine{gap:5px}#tourDrag{padding:7px 0;min-height:32px}#lab-tour[data-collapsed=true] #tourCard{width:min(325px,calc(100vw - 24px));padding:7px 12px}#lab-tour[data-collapsed=true] #tourLeave{flex:1 0 100%;justify-content:flex-start;min-height:24px;padding:0}body:has(#stage.closeup) #lab-tour[data-collapsed=true] #tourCard:not(.moved){top:auto;bottom:10px}}

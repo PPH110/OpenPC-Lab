@@ -1,0 +1,16 @@
+# Local test profiles and dependencies
+/.edge-check-*/
+/.edge-bench-*/
+/.edge-visual-*/
+/.verify-render-*/
+node_modules/
+/docs/*-tour-failure.png
+
+# Local configuration and exported exercises
+.env
+.env.*
+!.env.example
+/OpenPC-*.json
+*.log
+Thumbs.db
+.DS_Store

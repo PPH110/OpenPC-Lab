@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+<title id="title">Build a diagnosis from evidence</title>
+<desc id="desc">Inspect first, cite your measurements, repair, then verify.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="m0 0 10 5-10 5z" fill="#7ceacb"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#e4eff7;font-size:18px} .title{font-size:27px;font-weight:700}.subtitle{font-size:16px;fill:#a3bdce}.muted{font-size:16px;fill:#a5becf}.label{font-size:18px;fill:#e2f0fa}.small{font-size:14px;fill:#9ab7cb}.button{fill:#20394d;stroke:#48677e}.primary{fill:#7ceacb;stroke:#89f7d7}.primaryText{fill:#102d2d;font-size:17px;font-weight:700}.panel{fill:#132536;stroke:#3f5c72}.stepNumber{fill:#1a504a;stroke:#76e7c9}.number{fill:#8affdc;font-size:16px;font-weight:700}.fan{fill:#112432;stroke:#85e9d4;stroke-width:3}.fanInner{fill:#1f3c4b;stroke:#647d95}.line{stroke:#7ceacb;stroke-width:3;fill:none}.hot{stroke:#fca56c;stroke-width:3;fill:none}</style>
+<rect x="0" y="0" width="1280" height="800" rx="12" fill="#0b1621"/>
+<text x="34" y="49" class="title">OpenPC Lab</text>
+<text x="1246" y="47" text-anchor="end" class="small">ILLUSTRATED GUIDE</text>
+<path d="M30 72L1250 72" stroke="#36536a"/>
+<text x="34" y="114" class="title">Build a diagnosis from evidence</text>
+<text x="34" y="146" class="subtitle">Inspect first, cite your measurements, repair, then verify.</text>
+<rect x="34" y="176" width="1212" height="75" rx="12" class="panel"/>
+<rect x="54" y="191" width="220" height="44" rx="12" class="primary"/><text x="68" y="219" class="primaryText">Beginner</text>
+<rect x="291" y="191" width="220" height="44" rx="12" class="button"/><text x="305" y="219" class="label">Intermediate</text>
+<rect x="528" y="191" width="220" height="44" rx="12" class="button"/><text x="542" y="219" class="label">Challenge</text>
+<text x="777" y="220" class="muted">Challenge hides interaction markers.</text>
+<rect x="34" y="279" width="366" height="350" rx="12" class="panel"/>
+<text x="57" y="321" class="label">1  INSPECT</text>
+<g transform="translate(78 376) scale(0.48)"><rect x="0" y="0" width="410" height="400" rx="12" fill="#25364a" stroke="#688096" stroke-width="3"/><path d="M0 0 45 -26H448L410 0M410 0 448 -26V370L410 400" fill="#30475b" stroke="#688096" stroke-width="3"/><rect x="24" y="25" width="338" height="330" rx="12" fill="#132434" stroke="#52687b" stroke-width="2"/><rect x="62" y="45" width="230" height="244" rx="12" fill="#213b47" stroke="#54747b"/><rect x="105" y="92" width="75" height="78" rx="12" fill="#27314b" stroke="#97a1fa" stroke-width="4"/><text x="117" y="136" fill="#d4e9f2" font-size="18">CPU</text><rect x="204" y="79" width="12" height="114" rx="12" fill="#71e8cb"/><rect x="225" y="79" width="12" height="114" rx="12" fill="#9b9eea"/><rect x="46" y="210" width="242" height="62" rx="12" fill="#62778a" stroke="#9eafbc"/><text x="80" y="249" fill="#e8f6fa" font-size="19">GRAPHICS</text><rect x="24" y="306" width="338" height="60" rx="12" fill="#101d2a" stroke="#4b6277"/><text x="49" y="344" fill="#9fb7ca" font-size="17">POWER SUPPLY</text><g transform="translate(324 78)"><circle r="32" class="fan"/><circle r="25" class="fanInner"/><path transform="rotate(0)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(60)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(120)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(180)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(240)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(300)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><circle r="10" fill="#80eacb"/></g><g transform="translate(324 161)"><circle r="32" class="fan"/><circle r="25" class="fanInner"/><path transform="rotate(0)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(60)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(120)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(180)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(240)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(300)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><circle r="10" fill="#80eacb"/></g><g transform="translate(324 244)"><circle r="32" class="fan"/><circle r="25" class="fanInner"/><path transform="rotate(0)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(60)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(120)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(180)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(240)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><path transform="rotate(300)" d="M0 -6 Q25.6 -22.4 20.48 4.8 Q8 12 0 6" fill="#3e727e"/><circle r="10" fill="#80eacb"/></g><circle cx="17" cy="18" r="6" fill="#80eacb"/><circle cx="17" cy="384" r="6" fill="#80eacb"/></g>
+<text x="57" y="602" class="muted">Select a component on the PC.</text>
+<path d="M417 451L453 451" class="line" marker-end="url(#arrow)"/>
+<rect x="473" y="279" width="366" height="350" rx="12" class="panel"/>
+<text x="495" y="321" class="label">2  COLLECT &amp; CITE</text>
+<rect x="493" y="350" width="325" height="70" rx="12" fill="#183c3a" stroke="#4d8d7a"/>
+<text x="511" y="379" class="label">#01  Power meter</text>
+<text x="511" y="404" class="muted">Load sample: 11.96 V</text>
+<rect x="493" y="439" width="325" height="70" rx="12" fill="#183c3a" stroke="#4d8d7a"/>
+<text x="511" y="467" class="label">#02  Inspect CPU power</text>
+<text x="511" y="492" class="muted">Connection missing</text>
+<text x="495" y="586" class="muted">Keep the relevant evidence ID.</text>
+<path d="M854 451L891 451" class="line" marker-end="url(#arrow)"/>
+<rect x="912" y="279" width="334" height="350" rx="12" class="panel"/>
+<text x="932" y="321" class="label">3  RECORD A HYPOTHESIS</text>
+<text x="932" y="375" class="label">Evidence: #02</text>
+<text x="932" y="420" class="label">Suspect: CPU power</text>
+<text x="932" y="463" class="muted">Reason: cable disconnected</text>
+<rect x="932" y="533" width="294" height="44" rx="12" class="primary"/><text x="946" y="561" class="primaryText">Save hypothesis</text>
+<rect x="34" y="660" width="1212" height="44" rx="12" class="primary"/><text x="48" y="688" class="primaryText">Repair the connection, then run the simulated test again</text>
+<path d="M30 748L1250 748" stroke="#36536a"/>
+<text x="34" y="779" class="small">Simplified operation diagram.</text>
+<text x="1245" y="779" class="small" text-anchor="end">OPENPC LAB / 0.15</text>
+</svg>

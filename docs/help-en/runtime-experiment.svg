@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+<title id="title">Change one parameter and observe the response</title>
+<desc id="desc">Start sampling first. The current assembly and cooling determine the result.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="m0 0 10 5-10 5z" fill="#7ceacb"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#e4eff7;font-size:18px} .title{font-size:27px;font-weight:700}.subtitle{font-size:16px;fill:#a3bdce}.muted{font-size:16px;fill:#a5becf}.label{font-size:18px;fill:#e2f0fa}.small{font-size:14px;fill:#9ab7cb}.button{fill:#20394d;stroke:#48677e}.primary{fill:#7ceacb;stroke:#89f7d7}.primaryText{fill:#102d2d;font-size:17px;font-weight:700}.panel{fill:#132536;stroke:#3f5c72}.stepNumber{fill:#1a504a;stroke:#76e7c9}.number{fill:#8affdc;font-size:16px;font-weight:700}.fan{fill:#112432;stroke:#85e9d4;stroke-width:3}.fanInner{fill:#1f3c4b;stroke:#647d95}.line{stroke:#7ceacb;stroke-width:3;fill:none}.hot{stroke:#fca56c;stroke-width:3;fill:none}</style>
+<rect x="0" y="0" width="1280" height="800" rx="12" fill="#0b1621"/>
+<text x="34" y="49" class="title">OpenPC Lab</text>
+<text x="1246" y="47" text-anchor="end" class="small">ILLUSTRATED GUIDE</text>
+<path d="M30 72L1250 72" stroke="#36536a"/>
+<text x="34" y="114" class="title">Change one parameter and observe the response</text>
+<text x="34" y="146" class="subtitle">Start sampling first. The current assembly and cooling determine the result.</text>
+<rect x="34" y="176" width="728" height="525" rx="12" class="panel"/>
+<rect x="54" y="197" width="164" height="89" rx="12" fill="#0c1a27" stroke="#2c485b"/>
+<text x="66" y="225" class="small">CPU</text>
+<text x="66" y="263" fill="#87f4d2" font-size="24">49.2 C</text>
+<rect x="227" y="197" width="164" height="89" rx="12" fill="#0c1a27" stroke="#2c485b"/>
+<text x="239" y="225" class="small">GPU</text>
+<text x="239" y="263" fill="#87f4d2" font-size="24">54.1 C</text>
+<rect x="400" y="197" width="164" height="89" rx="12" fill="#0c1a27" stroke="#2c485b"/>
+<text x="412" y="225" class="small">INPUT POWER</text>
+<text x="412" y="263" fill="#87f4d2" font-size="24">247.5 W</text>
+<rect x="573" y="197" width="164" height="89" rx="12" fill="#0c1a27" stroke="#2c485b"/>
+<text x="585" y="225" class="small">AIRFLOW</text>
+<text x="585" y="263" fill="#87f4d2" font-size="24">52.7 CFM</text>
+<path d="M76 340L734 340" stroke="#2b4659"/>
+<path d="M76 397L734 397" stroke="#2b4659"/>
+<path d="M76 454L734 454" stroke="#2b4659"/>
+<path d="M76 511L734 511" stroke="#2b4659"/>
+<path d="M76 568L734 568" stroke="#2b4659"/>
+<path d="M76 322L76 590" stroke="#6d899f"/>
+<path d="M76 590L734 590" stroke="#6d899f"/>
+<path d="M78 568C180 551 238 450 334 423S539 400 734 397" class="line"/><path d="M78 568C167 557 263 466 367 441S581 430 734 429" stroke="#b49aff" stroke-width="3" fill="none"/>
+<text x="95" y="626" fill="#8bf6d8">CPU temperature</text>
+<text x="300" y="626" fill="#b49aff">GPU temperature</text>
+<rect x="54" y="649" width="190" height="44" rx="12" class="primary"/><text x="68" y="677" class="primaryText">Start / Pause</text>
+<rect x="264" y="649" width="180" height="44" rx="12" class="button"/><text x="278" y="677" class="label">Clear chart</text>
+<rect x="792" y="176" width="454" height="525" rx="12" class="panel"/>
+<text x="816" y="217" class="small">15 EXPERIMENT CONTROLS</text>
+<text x="816" y="255" class="label">Load &amp; environment</text>
+<text x="816" y="284" class="muted">CPU / GPU load, fans, room</text>
+<path d="M816 309L1217 309" stroke="#45657a"/>
+<circle cx="1090" cy="309" r="7" fill="#84f1d2"/>
+<text x="816" y="355" class="label">Power &amp; supply</text>
+<text x="816" y="384" class="muted">CPU, GPU, auxiliary, efficiency</text>
+<path d="M816 409L1217 409" stroke="#45657a"/>
+<circle cx="1090" cy="409" r="7" fill="#84f1d2"/>
+<text x="816" y="455" class="label">Chip cooling</text>
+<text x="816" y="484" class="muted">Pump, radiator, GPU, contact</text>
+<path d="M816 509L1217 509" stroke="#45657a"/>
+<circle cx="1090" cy="509" r="7" fill="#84f1d2"/>
+<text x="816" y="555" class="label">Case airflow</text>
+<text x="816" y="584" class="muted">Fan ceiling, filter, recirculation</text>
+<path d="M816 609L1217 609" stroke="#45657a"/>
+<circle cx="1090" cy="609" r="7" fill="#84f1d2"/>
+<text x="816" y="676" class="small">Defaults do not clear heat or damage.</text>
+<path d="M30 748L1250 748" stroke="#36536a"/>
+<text x="34" y="779" class="small">Simplified operation diagram.</text>
+<text x="1245" y="779" class="small" text-anchor="end">OPENPC LAB / 0.15</text>
+</svg>
