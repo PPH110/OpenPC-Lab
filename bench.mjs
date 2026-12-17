@@ -1,5 +1,5 @@
 // Node 22+ and local Microsoft Edge. Run `node bench.mjs` for the full test.
-// --smoke checks the harness only. --report leaves V0.8 baselines untouched.
+// --smoke checks the harness only. --report writes English output under artifacts.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -14,7 +14,7 @@ const edge=process.env.EDGE_PATH||'C:/Program Files (x86)/Microsoft/Edge/Applica
 const smoke=process.argv.includes('--smoke');
 const native=process.argv.includes('--native');
 const viewport={width:1280,height:800,deviceScaleFactor:1,mobile:false};
-const profiles=[['常规',1,'standard',20],['受限',4,'standard',120],['受限 + eco',4,'eco',20]];
+const profiles=[['Normal',1,'standard',20],['Throttled',4,'standard',120],['Throttled + eco',4,'eco',20]];
 const rows=[],recoveries=[];
 const started=new Date().toISOString();
 
@@ -114,7 +114,7 @@ async function recoveryTests(browser){
   await run(`$('modes').children[0].click();$('openCase').click();$('focus-v').click()`);
   await until(`page==='bench'&&!$('view').classList.contains('moving')&&openPCStats().hand==='v'`);
   assert(await run(`session.s.v&&!session.s.glass&&session.past.length>0`));
-  await restore(browser,'视频线特写');
+  await restore(browser,'Display-cable close-up');
   const [end,start]=await run(`(()=>{const r=$('hand').getBoundingClientRect();return [...$('hand').querySelectorAll('circle')].map(c=>[c.cx.baseVal.value+r.left,c.cy.baseVal.value+r.top])})()`);
   for(const [type,[x,y]] of [['mousePressed',start],['mouseMoved',end],['mouseReleased',end]]){
     await send('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons:type==='mouseReleased'?0:1,clickCount:type==='mouseMoved'?0:1});
@@ -122,7 +122,7 @@ async function recoveryTests(browser){
   assert(await run(`!session.s.v&&$('hand').hidden`),'Video cable drag after restore');
   await run(`$('sections').click();$('piece').value='1';$('piece').dispatchEvent(new Event('change'));$('detach').click();$('angle').value=37;$('spread').value=42;updateSection()`);
   assert(await run(`page==='psuView'&&$('pieces').children.length===1&&!session.s.v`));
-  await restore(browser,'电源剖面');
+  await restore(browser,'Power-supply cutaway');
   assert(await run(`$('pieces').firstElementChild.click();!$('pieces').children.length&&!session.s.v`),'Reinstall section piece after restore');
   console.log('PASS video drag and section tray');
 }
@@ -170,19 +170,21 @@ for(const [name,rate,quality,seconds] of profiles){
 }
 if(process.argv.includes('--report')&&!smoke){
   const f=x=>x.toFixed(1);
+  const version=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/OPENPC LAB\s*\/\s*([\d.]+)/)?.[1]||'unversioned';
   const report=[
-    '# 0.9 运行实验与 WebGL 恢复实测'+(native?' · 浏览器默认渲染器':' · 软件渲染'),'',
-    `测试开始于 ${started}。${os.platform()} ${os.release()}，${os.cpus()[0].model.trim()}，Node ${process.versions.node}，${rows[0].product} 无头模式，渲染器为 ${rows[0].engine}。`,'',
-    '| 场景 | 画布像素 | 实测秒数 | 帧数 | FPS | 帧间隔 p95 (ms) | 每帧 draw calls | JS 堆首 / 峰 / 末 (MiB) | 几何体 / 纹理 |',
+    '# Runtime experiment and WebGL recovery'+(native?' · Browser-selected renderer':' · Software rendering'),'',
+    `Application ${version}. Measurement started ${started}. ${os.platform()} ${os.release()}, ${os.cpus()[0].model.trim()}, Node ${process.versions.node}, ${rows[0].product} headless. Renderer ${rows[0].engine}.`,'',
+    '| Profile | Canvas pixels | Seconds | Frames | FPS | Frame interval p95 ms | Draw calls/frame | Heap start/peak/end MiB | Geometries/textures |',
     '|---|---|---:|---:|---:|---:|---:|---|---|',
     ...rows.map(r=>`| ${r.name} | ${r.size} | ${f(r.seconds)} | ${r.frames} | ${r.fps.toFixed(2)} | ${f(r.p95)} | ${f(r.calls)} | ${r.heap.map(f).join(' / ')} | ${r.geometry} / ${r.textures} |`),'',
-    '三组均使用 1280×800 视口和 DPR 1，点击「运行实验」及「开始实验」，默认参数预热至四个曲线采样点后计时。'+(native?'浏览器自行选择渲染器，实际后端见上表前的环境信息。':'常规组使用 SwiftShader 软件渲染。')+'受限组在相同环境用 CDP 将页面 CPU 调度放慢 4 倍，未模拟实体低端机的 GPU、内存上限或散热。`?quality=eco` 另将渲染像素比限制到 0.75 并关闭动态阴影。','',
-    '实验每隔至少 64 ms 更新一次。FPS 统计计时期间的 Three.js 实际渲染提交，p95 取相邻提交间隔的第 95 百分位，不能等同于显示器帧率。约每秒检查实验仍在运行并采样 JS 堆，不含显存或浏览器总内存。长测时长仅覆盖本次观察窗口。','',
-    '## WebGL 恢复','',
-    '常规组另用 `WEBGL_lose_context` 在同一画布上触发两次真实丢失和恢复。每次确认丢失提示、恢复事件、状态一致，并在重绘时读取 64×64 画布样本。耗时从丢失事件至重绘提交，含脚本等待的 250 ms。','',
-    ...recoveries.map(r=>`- ${r.view}恢复用时 ${f(r.ms)} ms，读到 ${r.painted} 个非透明采样点，${r.calls} 次绘制。`),
-    '- 打开检修面板后，视频线特写与撤销状态保持，恢复后使用鼠标拖出视频线。切到电源剖面取下一件，角度 37°、分层 42、托盘及整机状态在恢复前后一致，随后通过托盘成功装回。','',
-    '在项目目录运行 `node bench.mjs'+(native?' --native':'')+'` 可复测。`--smoke` 仅做短测，`--report` 在完整通过后更新此报告。临时 Edge 配置及缓存放在项目目录，结束前校验绝对路径并清理。',''
+    'All profiles use a 1280×800 viewport and DPR 1. Timing starts after four chart samples with default experiment settings. '+(native?'The browser selects its renderer.':'SwiftShader software rendering is requested.')+' Throttled profiles use a 4× CDP CPU scheduling slowdown. GPU capability, memory limits, and cooling remain those of the host. Eco caps pixel ratio at 0.75 and disables dynamic shadows.','',
+    'The experiment updates at intervals of at least 64 ms. FPS counts Three.js render submissions, and p95 measures adjacent submission intervals. These values describe the observed update loop. JavaScript heap is sampled approximately once per second and excludes GPU and total browser memory.','',
+    '## WebGL recovery','',
+    'The normal profile uses WEBGL_lose_context twice on the same canvas. The runner checks the loss notice, restore event, scene state, and a 64×64 pixel sample after redraw. Recovery time includes a scripted 250 ms wait.','',
+    ...recoveries.map(r=>`- ${r.view} recovered in ${f(r.ms)} ms with ${r.painted} nontransparent sample pixels and ${r.calls} draw calls.`),
+    '- Close-up and undo state survive recovery, followed by a video-cable drag. The power-supply cutaway preserves its removed component, angle 37°, spacing 42, tray, and independent whole-PC state, followed by reinstallation.','',
+    'Run `node bench.mjs'+(native?' --native':'')+'` to reproduce. Use `--smoke` for a short runner check. Reports are written only after full successful runs. Independent temporary browser profiles are validated and cleaned. Physical low-end devices, real touchscreens, and multi-hour durability require separate testing.',''
   ];
-  fs.writeFileSync(path.join(root,'docs',native?'09-benchmark-native.md':'09-benchmark.md'),report.join('\n'));
+  const reportRoot=path.join(root,'artifacts','benchmarks');fs.mkdirSync(reportRoot,{recursive:true});
+  fs.writeFileSync(path.join(reportRoot,native?'browser-renderer.md':'software-renderer.md'),report.join('\n'));
 }

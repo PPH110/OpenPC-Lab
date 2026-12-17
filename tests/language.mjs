@@ -88,4 +88,11 @@ for(const label of labels)assert.doesNotMatch(ctx.I18n.t(label),/[一-龥]/,labe
 for(const [,label] of scripts.sections.matchAll(/'([^']*[一-龥][^']*)'/g))if(!label.includes('\n'))assert.doesNotMatch(ctx.I18n.t(label),/[一-龥]/,label);
 const articles=split(scripts.help,'const escapeHTML','const strings =');doc.baseURI=new URL('../index.html',import.meta.url).href;
 const [zh,en]=run('(()=>{'+articles+';return [chineseSections(),englishSections()]})()');assert.equal(zh.length,14);assert.equal(en.length,14);assert.deepEqual(zh.map(s=>s.id),en.map(s=>s.id));
-for(const topics of [zh,en]){const images=topics.flatMap(t=>Array.from(t.html.matchAll(/<img src="([^"]+)"/g),m=>m[1]));assert(images.length>=8);for(const src of images){const url=new URL(src);assert.equal(url.protocol,'file:');assert(fs.statSync(url).size>500);if(topics===en){assert(url.pathname.includes('/help-en/'));const svg=fs.readFileSync(url,'utf8');assert.doesNotMatch(svg,/[一-龥]/);assert(svg.includes('<title')&&svg.includes('<desc'));assert.doesNotMatch(svg,/<(?:script|foreignObject|image)\b|(?:href|src)=["']https?:/i)}}console.log('PASS',topics.length,'topics,',images.length,'local images',topics[0].title)}
+let helpImages;
+for(const topics of [zh,en]){
+ const images=topics.flatMap(t=>Array.from(t.html.matchAll(/<img src="([^"]+)"/g),m=>m[1]));assert.equal(images.length,8);
+ for(const src of images){const url=new URL(src);assert.equal(url.protocol,'file:');assert(url.pathname.includes('/docs/images/'));assert(!url.pathname.endsWith('-zh.png'));
+  const png=fs.readFileSync(url);assert(png.length>500);assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');}
+ if(helpImages)assert.deepEqual(images,helpImages);else helpImages=images;
+ console.log('PASS',topics.length,'topics,',images.length,'local English screenshots',topics[0].title);
+}

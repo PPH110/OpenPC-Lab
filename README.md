@@ -1,85 +1,120 @@
 # OpenPC Lab
 
-**从完整主机拆到空机架，再把它装回去。** 也可以只练习一项操作，或排查一台同时有多个故障的虚拟电脑。
+**Learn PC assembly by taking a virtual computer apart, rebuilding it, and investigating its faults.**
 
-0.15 · [PPH110](https://github.com/PPH110) · [打开工作台](index.html) · [本版说明与复测](docs/15-workshop.md) · [外观预览](docs/11-studio.png)
+An offline, browser-based 3D workshop with **English and Chinese interfaces**, guided lessons, free exploration, and evidence-based troubleshooting.
 
-新手提示框支持鼠标和触屏拖动。× 收起后保留当前模块和教学步骤，手动拆装不会被教程阻挡。英文帮助配有独立英文操作示意图。
+**Version 0.15** · [Documentation](<docs/README.md>) · [User guide](<docs/guides/user-guide.md>) · [Screenshot gallery](<docs/guides/gallery.md>) · [MIT license](<LICENSE>)
 
-![整机观察](docs/09-desktop.png)
+## Download, extract, and open
 
-## 首页与外观
+> ### Start here
+>
+> **Download the ZIP → Extract the entire archive → Open `index.html` in Edge or Chrome.**
+>
+> On GitHub, select **Code → Download ZIP**, or use the [direct ZIP download](<https://github.com/PPH110/OpenPC-Lab/archive/refs/heads/main.zip>). Use **Extract All** or your archive manager, then open `index.html` inside the extracted folder.
+>
+> **Keep `src`, `vendor`, and `docs` beside `index.html`. Launch it from the extracted folder. The ZIP viewer and GitHub's source preview only display files.**
 
-首页展示完整主机。拖动旋转，滚轮或双指缩放，双击复位。宽屏通过左侧导航切换模块，窄屏点左上角「模块」。右上角的指南针按钮可重新打开新手教程。
+No installation, account, build step, internet connection, or local server is required after downloading. The 3D view needs WebGL 2 and browser hardware acceleration. The local Three.js library is included.
 
-- [外观定制](docs/11-studio.png) 提供六款机箱、十二套配色和常亮、呼吸、双色渐变、流光、关闭五种灯光模式。可单独调整颜色、亮度、速度和玻璃浓度。外观在当前浏览器独立保存，切换机箱不改变教学尺寸与散热参数。
-- [显卡支架](docs/stand.png) 支持托垫降下、底座移出、重新放置和升起支撑。旧存档载入时根据显卡和电源仓状态补齐支架。
-- [结构剖面](docs/11-board.png) 提供电源、水冷、显卡、CPU、内存、M.2 SSD、风扇、主板、机械硬盘和塔式风冷。每种剖面分别记住水平角、俯仰角、缩放、分层距离和元件状态。
+**Choose English or Chinese in the top-right language selector.** Your language preference is remembered in the current browser. Start **Tour** for a 14-step introduction, or open **Help** for the illustrated manual.
 
-## 运行
+![PC Overview with the complete OPL-01 teaching computer and module navigation](<docs/images/overview/pc-overview.png>)
 
-保留整个项目目录，双击 [index.html](index.html) 用 Edge 或 Chrome 打开。无需联网、安装依赖或启动服务器。3D 视图使用 WebGL 2，无法启用时仍可使用文字按钮。默认自动保存已经提交的拆装进度。
+## What you can do
 
-- **引导教学**有 14 门课程。点「提示」查看操作方法。把托盘里的零件拖到安装位，松手进入特写，再按提示旋拧或推入。也可以直接点空螺丝孔。
-- **自由试错** 可切换部件、查看「可操作项」、探索拆装顺序并试机。这个模式不分难度，也没有维修题和评分。旧版分级自由检修进度已移到「故障维修」对应难度的历史题中。
-- **故障维修**提供三档难度、六张固定工单和按编号生成的随机题。入门保留部件面板。进阶和挑战直接点选机箱取证，进阶可开关交互点，挑战固定隐藏。验证通过后可以查看[维修复盘](docs/09-workshop.md)。
+| Module               | Experience                                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Guided Tutorial      | Follow 14 lessons, from individual components to a complete teardown and rebuild.                                               |
+| Free Exploration     | Choose your own actions, discover assembly constraints, undo changes, and test the result. No repair difficulty or score.       |
+| Troubleshooting      | Investigate six fixed tickets or reproducible, seeded faults across three difficulty levels. Collect evidence before repairing. |
+| Run Experiment       | Adjust 15 load, power, cooling, and airflow parameters and observe the simulated response.                                      |
+| Structural Cutaways  | Inspect ten assemblies with 82 selectable groups, exploded layers, orbit, tilt, zoom, and an independent tray.                  |
+| Customize Appearance | Combine six case styles, twelve color presets, custom colors, glass tint, and five lighting modes.                              |
 
-## 交互与仿真
+### Learn through manual interaction
 
-- **查看启动过程**默认待机。选择 0.5×、1×、1.25×、1.5× 或 2× 后点「开始启动」。可以中途换速、暂停、定位、倒放或重播。回放使用同一组 25 ms 采样，改变方向不会改变工单或存档。线路等效电阻调回 9 mΩ 可对照基准。
-- 点选剖面元件，使用「单独看」「取下」「撤销」和托盘装回。刷新会清除剖面临时状态，整机练习不受影响。真实电源和密封水路请保持封闭。
-- 螺丝显示模拟扭矩，读数不用于实际紧固。装配路径按直线、分段移动、旋转和复合结构进行扫掠检查。线束和双水管按线段避让代理体，尚不能保证所有网格和线材之间都没有相交。
-- 离线生成表面法线、粗糙度贴图、圆角网格与阴影，见 [材质与剖面](src/detail.js) 和 [运动与试机模型](src/dynamics.js)。
+Remove cables, release latches, turn screws, and move assemblies along their marked paths. Reassembly has two stages. **Drag a tray part to its installation seat, then finish the close-up gesture to install it.** A click only locates the seat. A missed drop or canceled gesture leaves the part uninstalled.
 
-## 工作台
+The full-PC route contains **77 removal actions and 74 reassembly actions**, followed by a final power-on test. The tray holds **59 removable parts and fasteners**. Three spring latches close automatically during reassembly.
 
-- **存档**在当前浏览器本地保存课程、工单、托盘、热状态、虚拟损伤、每个练习最近 180 条诊断事件和最近 150 步撤销。另存当前练习的计分摘要和最近 10 次完成的维修记录。隐私模式、禁用存储或改变本地文件路径可能导致记录不可见。换设备或浏览器前使用右上角「存档」导出 JSON，导入时确认替换。没有云同步。 如需从头开始，进入右上角「存档」并选择「清空本地存档…」。只有再次点「确认清空」才会删除本浏览器中的练习和维修记录。外观与已导出的文件会保留。
-- [**运行实验**](docs/11-experiment.png) 默认待机，可调节负载与环境、功率与供电、芯片散热、机箱风道共 15 项参数。「恢复默认」重置这些参数并恢复 CPU 与 GPU 负载联动，保留余温、虚拟损伤和曲线。
-- **诊断台**提供自检读码器、电源表、温度探头、内存、风扇和单件检查。进阶和挑战档使用「现场记录与假设」记录模型点选结果。自由试错通过「观察记录」回看拆装、试机和运行实验。 「模拟冷却 90 秒」立即推进虚拟时间，降温并解除过热锁定。「虚拟换件」把选中受损部件的健康度恢复到 100%。[查看使用条件](docs/13-workshop.md)。
-- **内部观察**共 10 种剖面、82 组可操作元件。按住模型左右拖动可连续环绕，上下拖动可俯仰，方向与整机观察一致。滚动滚轮或双指捏合，可在 60% 到 300% 之间缩放。点击倍率恢复 100%。模型见 [sections.js](src/sections.js)，元件选择与托盘见 [detail.js](src/detail.js)。
-- **操作**：镜头缓动切到特写后按提示拖动。目标吸附后松手确认，拖偏会回弹；特写中按「透视」淡化非目标结构。系统开启减少动态效果后，镜头直接到位。走线采用预设导向和插拔避让，不是全场景柔体碰撞仿真。
+![Manual thumbscrew removal in close-up](<docs/images/assembly/thumbscrew-removal-closeup.png>)
 
-![诊断台](docs/08-diagnose.png)
+![Graphics-card support adjustment on the assembly workbench](<docs/images/assembly/graphics-card-support-adjustment.png>)
 
-## OPL-01 教学主机
+### Explore and troubleshoot
 
-| 练习 | 可操作对象 |
-| --- | --- |
-| 显卡 | 视频线、辅助供电、可调支架、挡板螺丝、插槽卡扣和显卡 |
-| 内存 | A2、B2 各一根 16 GB 内存，单侧活动卡扣 |
-| 风扇 | 前上、前中、前下、侧上、侧下，每把单独接线和四颗固定螺丝 |
-| SSD | M.2 固定螺丝、盘尾抬起和斜向插拔 |
-| CPU 与水冷 | 水泵接口、冷排及冷头固定件、一体式组件、硅脂、压杆和处理器 |
-| 机箱与主板 | 侧板、背板、前面板、防尘网、开机跳线、主板与电源连接、固定螺丝、主板和电源模块 |
+Free Exploration keeps the workshop open-ended. Repair tickets add an evidence trail, hypotheses, verification, and a review of completed attempts.
 
-整机课按建议流程拆下 77 个连接、固定或安装状态，托盘收纳 59 件，重新装回需 74 步（3 个弹性卡扣自动复位），最后一次试机计为第 152 步。机架、电源内部和密封水冷内部不拆。线束与接口、拧动圈数、硅脂、风扇转速和开机现象采用教学简化规则，不是电气仿真或具体型号的维修指南。真实操作请查阅对应设备手册。
+| Level        | Repair assistance                                                                  | Random fault groups |
+| ------------ | ---------------------------------------------------------------------------------- | ------------------- |
+| Beginner     | Component selection and inspection lists remain available. Markers are optional.   | 2                   |
+| Intermediate | Inspect the machine directly. Markers are optional.                                | 3–4                 |
+| Challenge    | Inspect the machine directly with markers, seat rings, and alignment hints hidden. | 5–6                 |
 
-![拆空后的工作台](docs/frame.png)
+The same difficulty and problem number reproduce the same generated ticket. Multiple faults can coexist, so test again after each repair.
 
-## 手动特写
+![Challenge repair ticket for a computer with no display](<docs/images/diagnostics/repair-challenge-no-display.png>)
 
-[整机零件托盘](docs/12-workshop.md)保留零件名称并显示三维模型。鼠标左右移动或聚焦卡片后按方向键可旋转预览。拖至安装位置后松手进入手动特写。拖偏或中途取消不会安装。
+### Observe operating behavior
 
-点击「动手操作」跟随练习。在自由试错中，可通过部件行右侧的取景框进入特写。视频线、辅助供电、卡扣与显卡都从实心点拖到空心圈，偏离后松开会复位。螺丝沿虚线圆环逆时针拆、顺时针装，允许分次转动。Esc 或退出特写取消当前动作。旋转一圈为交互练习设定，实际圈数及扭矩以硬件手册为准。
+Experiments wait for **Start Experiment**. Vary CPU/GPU load, ambient temperature, power, fan and pump speeds, thermal contact, dust, and recirculation. Curves and readouts show educational estimates of temperature, input power, and airflow.
 
-![手动旋拧](docs/driver.png)
+**View Startup Sequence** also waits for a manual start. Inspect 25 ms samples with pause, seeking, reverse playback, and 0.5×, 1×, 1.25×, 1.5×, or 2× speed. Playback does not change the exercise save.
 
-[视频插头](docs/video.png) · [辅助供电](docs/connector.png) · [卡扣](docs/latch.png) · [显卡](docs/card.png)
+![Startup sequence timeline, playback controls, and voltage measurements](<docs/images/experiments/startup-playback-wide.png>)
 
-特写相机和手势实现见 [hands.js](src/hands.js)。
+![Airflow experiment with thermal curves and parameter controls](<docs/images/experiments/airflow-experiment.png>)
 
-## 历史目标差距核查
+### Look inside the components
 
-[对照已选产品组合、历史设计承诺与 V0.7 实现的差距报告](docs/07-gap-review.md)。重点区别了已实现功能、简化示意、尚未实现的功能和仍待新手试测验证的效果。
+Explore the power supply, liquid cooler, graphics card, CPU, RAM, NVMe SSD, fan, motherboard, hard drive, and tower air cooler. Each cutaway supports independent selection, removal, undo, reset, layer spacing, two-axis rotation, and 60–300% zoom.
 
-## 项目资料
+![Motherboard structural cutaway with selectable layers and orbit controls](<docs/images/cutaways/motherboard-connections-cutaway.png>)
 
-[视觉规范](docs/06-visual.md) · [产品需求](docs/01-product.md) · [交互设计](docs/02-interaction.md) · [技术规划](docs/03-architecture.md) · [硬件与模型规范](docs/04-assets.md) · [开发验收](docs/05-delivery.md)
+Cutaway state is temporary and separate from assembly exercises. [See all ten cutaways and the full gallery](<docs/guides/gallery.md#structural-cutaways>).
 
-前五份设计文档记录了 0.1 样稿与长期规划。0.15 采用原生 JavaScript 与本地 Three.js r180。装配依赖见 [machine.js](src/machine.js)，独立模型和动作绑定见 [tower.js](src/tower.js)，三维托盘见 [tray-models.js](src/tray-models.js)，定位与点选见 [placement.js](src/placement.js)，界面和引导见 [ui.js](src/ui.js)，程序化硬件、镜头与动画见 [scene.js](src/scene.js)，重复零件批量绘制见 [draw-batches.js](src/draw-batches.js)，诊断规则见 [diagnostics.js](src/diagnostics.js)，诊断台和复盘见 [instruments.js](src/instruments.js)。未引入第三方硬件模型。Three.js 使用 [MIT 许可证](vendor/THREE-LICENSE.txt)。
+### Make the workshop your own
 
-## 浏览器回归测试
+Choose steady, breathing, two-color gradient, wave, or off lighting. Adjust brightness, animation speed, glass tint, and individual colors. Appearance settings are saved separately from exercise progress. System reduced-motion settings keep animated lighting static.
 
-Windows 安装 Node.js 22 或更高版本和 Edge 后，在项目目录执行 `node check.mjs`。非默认安装路径可设置 `EDGE_PATH`。加上 `--preview` 可更新工作台和螺丝刀预览图。测试在项目目录创建临时浏览器配置，结束后自动清理。
+![Appearance customization using the Moonlight preset](<docs/images/appearance/appearance-moonlight-preset.png>)
 
-运行 `node tests/language.mjs` 验证语言切换、演示隔离与手册图片，运行 `node check.mjs --tour` 使用独立的 Edge 配置复测桌面和窄屏。加 `--current` 会生成本版截图。详见 [0.15 操作与复测](docs/15-workshop.md)。历史说明见 [0.14](docs/14-workshop.md)、[0.13](docs/13-workshop.md)、[0.12](docs/12-workshop.md) 和 [0.11](docs/11-workshop.md)。
+## Progress, tour, and help
+
+- **Automatic local saves** keep separate lesson, exploration, and ticket progress. Export/import JSON through **Save** to move between browsers or devices. There is no cloud synchronization.
+- **Clear Local Save** asks for confirmation and keeps appearance settings and previously exported files. Export a backup first if you need to retain progress.
+- **Tour** uses temporary practice. Drag its handle to move the card, collapse it while working, or continue the same step later. Explicitly exiting or finishing restores the original exercise.
+- **Help** provides fourteen bilingual topics. Screenshots throughout this README show the English interface.
+
+![Local save dialog with export and import controls](<docs/images/storage/local-save-dialog.png>)
+
+![English illustrated help table of contents and introductory guidance](<docs/images/tutorial/illustrated-help.png>)
+
+## Simulation and safety
+
+OPL-01 is a fictional teaching computer. Torque, electrical behavior, airflow, temperatures, damage, and fault order use simplified rules. Case styles share the same teaching dimensions and thermal parameters. Collision checks use selected paths and proxy geometry.
+
+**For real hardware, disconnect power and follow its device manual. Keep real power supplies, hard drives, chip packages, and sealed liquid coolers closed.** The simulated measurements do not predict real hardware behavior or establish repair competence.
+
+## Documentation and development
+
+- [User guide](<docs/guides/user-guide.md>) covers controls, diagnostics, experiments, saves, and troubleshooting.
+- [Architecture](<docs/development/architecture.md>) describes the current vanilla JavaScript and Three.js implementation.
+- [Testing](<docs/development/testing.md>) separates dependency-free checks from Edge and optional Playwright checks.
+- [Product design](<docs/design/product-design.md>), [change history](<docs/history/changelog.md>), and [historical performance](<docs/history/performance.md>) retain the design and validation context.
+- [Privacy review](<docs/development/privacy-review.md>) records the scope of the documentation cleanup.
+
+Running the workshop needs no developer tools. Development tests use **Node.js 22+**, and browser regression uses a local Microsoft Edge installation.
+
+```sh
+node tests/language.mjs
+node tests/tray.mjs
+node tests/documentation.mjs
+node check.mjs --tour
+```
+
+## License
+
+Project code is covered by the [MIT license](<LICENSE>). The bundled Three.js runtime has its own [MIT notice](<vendor/THREE-LICENSE.txt>). **Keep `vendor/three.js` and its license when copying or redistributing the application.** Hardware geometry is generated by the project, with no third-party hardware-model downloads required.

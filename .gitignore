@@ -4,7 +4,7 @@
 /.edge-visual-*/
 /.verify-render-*/
 node_modules/
-/docs/*-tour-failure.png
+/artifacts/
 
 # Local configuration and exported exercises
 .env

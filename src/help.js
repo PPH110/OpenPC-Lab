@@ -14,12 +14,12 @@
   const section = (id, title, ...blocks) => ({ id, title, html: blocks.join('') });
   const sessions = new WeakMap();
 
-  // Page-relative resolution supports file:///.../index.html and hosted subdirectories.
+  // Resolve screenshots relative to the entry page for local and hosted use.
   function figure(file, alt, caption, lang) {
     const url = new URL('docs/' + file, document.baseURI || window.location.href).href;
-    const open = lang === 'en' ? 'Open full-size diagram' : '查看原图';
-    const missing = lang === 'en' ? 'This diagram could not be loaded. The written instructions remain available.' : '暂时无法载入截图，可继续阅读本节的完整文字说明。';
-    return '<figure><a class="oplHelpImageLink" href="' + escapeHTML(url) + '" target="_blank" rel="noopener" aria-label="' + escapeHTML(open + ' · ' + alt) + '"><img src="' + escapeHTML(url) + '" alt="' + escapeHTML(alt) + '" loading="lazy" decoding="async" width="1440" height="900"></a><p class="oplHelpImageError" hidden>' + escapeHTML(missing) + '</p><figcaption>' + escapeHTML(caption) + ' <a href="' + escapeHTML(url) + '" target="_blank" rel="noopener">' + escapeHTML(open) + '</a></figcaption></figure>';
+    const open = lang === 'en' ? 'Open full-size screenshot' : '查看原图';
+    const missing = lang === 'en' ? 'This screenshot could not be loaded. The written instructions remain available.' : '暂时无法载入截图，可继续阅读本节的完整文字说明。';
+    return '<figure><a class="oplHelpImageLink" href="' + escapeHTML(url) + '" target="_blank" rel="noopener" aria-label="' + escapeHTML(open + ' · ' + alt) + '"><img src="' + escapeHTML(url) + '" alt="' + escapeHTML(alt) + '" loading="lazy" decoding="async"></a><p class="oplHelpImageError" hidden>' + escapeHTML(missing) + '</p><figcaption>' + escapeHTML(caption) + ' <a href="' + escapeHTML(url) + '" target="_blank" rel="noopener">' + escapeHTML(open) + '</a></figcaption></figure>';
   }
 
   function chineseSections() {
@@ -34,22 +34,22 @@
         paragraph('「整机观察」展示完整主机，适合熟悉外形和零件分布。拖动空白处或主机旋转，用滚轮或双指捏合缩放，双击画面回到初始视角。此处展示完整外观，练习中的拆装状态会在回到相应工作台后继续。'),
         table(['入口','适合做什么'], [['引导教学','按照当前步骤学习部件课程或整机拆装。'],['自由试错','自行选择顺序，观察约束与试机结果。'],['故障维修','按入门、进阶、挑战工单收集证据并修复。'],['运行实验','调整 15 项参数，观察功耗、风量、温度和虚拟损伤。'],['结构剖面','分层观察 10 种内部结构，选择、取下和还原元件。'],['外观定制','调整机箱造型、配色、玻璃和灯光。']], '按目标选择模块'),
         paragraph('宽屏入口在左侧栏。窄屏可用顶部「模块」按钮展开导航，操作面板可能排在主机下方，需要向下滚动。'),
-        image('11-studio.png', '整机和外观面板，左侧为各模块入口', '左侧导航切换体验，右侧面板随模块变化。截图使用已有教学界面，具体文案以当前页面为准。')),
+        image('images/overview/pc-overview.png', '整机和左侧模块入口，截图为英文界面', '左侧导航切换体验，右侧面板随模块变化。本文配图使用英文演示界面。')),
       section('guided', '引导教学',
         paragraph('在课程下拉框中选择显卡、内存等部件课程，或「整机拆至骨架 → 复装」。右侧会显示当前动作、说明和进度。请先完成当前步骤，再进入下一步。'),
         list(['点「提示」了解当前动作和手势。','点「动手操作」进入特写，或点击当前部件和取景框。','「快速完成」可执行当前允许的动作。托盘复装仍按界面要求定位并手动安装。','先解除连接、卡扣与固定件，再取出主体。遇到受阻提示时处理提示所指的部件。','整机课先拆至骨架，再按提示复装，包含需要恢复的课程外部件和面板。','装回所有要求的部件后点「模拟试机」。通电成功且已完成本课拆装并恢复初始配置，才算课程完成。']),
         paragraph('「撤销」退回上一次可撤销状态。「重置」重做当前练习。切换课程后，各课程保留各自进度。'),
-        image('11-guided.png', '引导教学工作台，右侧为当前动作与课程提示', '先读右侧当前步骤，再点主机或「动手操作」。')),
+        image('images/assembly/guided-gpu-lesson.png', '引导教学工作台，右侧为当前动作与课程提示', '先读右侧当前步骤，再点主机或「动手操作」。')),
       section('free', '自由试错',
         paragraph('自由试错没有固定拆装顺序，可切换部件分类，用文字动作或主机特写操作。机械约束仍然生效，例如连接线没有拔下、螺丝没有松开或面板挡路时，部件不会直接移出。'),
         list(['用「可操作项」查看当前装配状态下允许的动作。','按需使用「打开检修面板」接近内部部件，复装时按托盘和特写提示装回。','点「模拟试机」观察当前配置。一次只显示首先遇到的问题，处理后再次试机。','「观察记录」收集拆装、试机与运行实验的记录，也可以补记自己的发现。','想从初始状态重做本次试验时点「重置」。维修难度、随机工单与评分在「故障维修」中。']),
-        image('11-free.png', '自由试错中的部件分类、操作列表与零件托盘', '自由试错允许自主探索，受阻提示会说明尚未满足的条件。')),
+        image('images/assembly/free-exploration-cpu.png', '自由试错中的部件分类、操作列表与零件托盘', '自由试错允许自主探索，受阻提示会说明尚未满足的条件。')),
       section('repair', '故障维修的三个难度',
         paragraph('先选难度和工单。建议先试机或检查，再记录证据与假设，然后动手修复。工单可以同时包含多个异常，修好一个问题后可能才会显示下一个。'),
         table(['难度','操作方式','交互点'], [['入门','保留右侧部件选择、检查列表和诊断仪器，适合学习排查方法。','可以开关。'],['进阶','隐藏右侧部件选择和检查列表。直接在机箱上点选部件取证。','可以开关。'],['挑战','隐藏右侧部件选择和检查列表，靠观察、旋转和点选定位问题。','强制隐藏，开关也隐藏。']], '按难度逐步减少辅助'),
         paragraph('进阶和挑战中，先点选主机部件，再打开「现场记录与假设」。可疑部件从已经检查过的对象中选择。先引用证据并写下假设，再执行修复，更有利于形成有效的推理记录。'),
         list(['「换工单」切换当前难度的固定工单，各题进度分别保存。','「随机检修」可以指定难度和题目编号。相同难度与编号可重做同一道题，开始新随机题会替换随机题进度。','维修完成后再次「模拟试机」验证，通过后可打开「维修复盘」查看分数、证据支持与历史对比。','提示、受阻与多余操作会影响评分。没有 WebGL 2 时，建议使用仍可用的文字操作和入门练习。']),
-        image('11-repair.png', '维修工单和现场记录入口', '在主机上收集现场证据，再到记录窗口提出假设。')),
+        image('images/diagnostics/repair-challenge-no-display.png', '挑战难度维修工单和现场记录入口', '在主机上收集现场证据，再到记录窗口提出假设。')),
       section('gestures', '旋转、俯仰、缩放与特写',
         table(['场景','鼠标或触屏操作'], [['整机画面','拖动旋转，滚轮或双指捏合缩放。装配台可用 ＋、− 和复位视角按钮。'],['部件特写','从实心点沿标记拖到空心圈，到位后松开确认。卡扣沿短箭头移动。'],['螺丝特写','沿圆环逆时针拧松，顺时针拧紧，可以分次转动。'],['结构剖面','向右拖动时水平角减小，向下拖动时从上方看，向上拖动时看底部，斜向拖动同时改变两角。'],['取消特写','按 Esc 或使用特写中的退出按钮。尚未完成的安装不会提交。']], '常用手势'),
         paragraph('「交互点」控制主机上的辅助标记。关掉后仍可点选主机。教学只提示当前步骤，其他允许显示点位的模式根据实际装配状态筛选。挑战中不显示点位、定位环或对齐提示，离开挑战后恢复原有偏好。'),
@@ -58,7 +58,7 @@
         paragraph('拆下的可存放零件会进入主机下方的托盘，卡片显示名称和模型。鼠标在卡片上横向移动可改变预览角度，键盘聚焦卡片后可按左右方向键。系统开启减少动态效果时，鼠标悬停不会触发模型旋转。'),
         list(['单击托盘卡片，先找到对应安装位。看不到时先缩小主机或复位视角。','按住卡片拖回机箱。显示辅助标记时，对准定位环，看到「已对齐」再松手。触屏可横向滑动浏览托盘，向上拖动拿取零件。','松手后进入特写。螺丝沿圆环顺时针拧紧，其他零件沿虚线从实心点推至空心圈。','到位并松手确认后，零件离开托盘，增加一步可撤销操作。','拖偏、按 Esc、退出特写或中断触摸时，未完成的零件仍留在托盘。处理安装路径受阻的原因后重试。'], true),
         paragraph('也可以直接点空螺丝孔进入旋拧特写。教学只能装回当前步骤指定的零件。结构剖面中的托盘用于观察内部元件，与整机拆装托盘独立。'),
-        image('11-tray.png', '将托盘里的手拧螺丝拖向主机安装位', '先拖到安装位，再完成特写手势，才会提交复装。')),
+        image('images/assembly/removed-parts-tray.png', '已拆下的零件以名称和三维预览显示在托盘中', '先拖到安装位，再完成特写手势，才会提交复装。')),
       section('experiment', '运行实验与 15 项参数',
         paragraph('运行实验使用当前练习的装配状态。先确认电源、连接和散热条件，再点「开始实验」。青线表示 CPU 温度，紫线表示 GPU 温度，读数还显示输入功率和有效风量。蓝色箭头示意进风，橙色示意排热。'),
         table(['分组','参数','范围与默认值','观察重点'], [
@@ -80,19 +80,19 @@
         ], '四组可调参数'),
         list(['先固定其他条件，只改变一个参数。例如保持负载不变，增加滤网堵塞，对比风量和温度。','勾选「GPU 跟随 CPU 负载」恢复联动。','「暂停实验」停止采样，可继续实验。切换模块也会停止正在运行的实验。','「清空曲线」清掉图表与读数，不消除余温或损伤。','「恢复默认」只恢复 15 项参数和负载联动，已有曲线、余温与虚拟损伤仍保留。']),
         note('过热可能触发保护停机或累积虚拟损伤。先修复散热条件，再到诊断台冷却，必要时虚拟换件。参数和时间用于教学估算。'),
-        image('11-experiment.png', '运行实验的读数、温度曲线与四组参数', '展开各参数分组，逐次调整并观察变化。')),
+        image('images/experiments/airflow-experiment.png', '运行实验的读数、温度曲线与四组参数', '展开各参数分组，逐次调整并观察变化。')),
       section('sections', '10 种结构剖面',
         paragraph('进入「结构剖面」后，用上方标签切换对象。选择画面中的元件或列表项目，阅读用途说明。可以取下、装回、单独查看所选元件，并在独立观察托盘中还原取下的元件。'),
         table(['剖面','建议观察的内容'], [['电源','输入、转换、输出与散热路径。真实电源可能残留危险电压，请保持封闭。'],['水冷','冷头、水泵、冷排与冷却循环，分辨去程和回程。'],['显卡','图形核心、显存、电路板、热管与散热鳍片。'],['CPU','金属顶盖、内部导热层、计算裸片、封装基板与触点。'],['内存','DRAM 颗粒、SPD 芯片、金手指与防呆缺口。'],['SSD','主控、DRAM 缓存、NAND 闪存和 M.2 接口。'],['风扇','扇叶、磁环、轴承、定子线圈和调速电路。'],['主板','CPU 插座、内存槽、PCIe、M.2、供电与后置接口。'],['机械硬盘','盘片、主轴电机、磁头摆臂、音圈与背面控制板。真实机械硬盘请保持封闭。'],['塔式风冷','底座、热管、鳍片与风扇之间的传热路径。']], '十种观察对象'),
         paragraph('「分层距离」拉开或合拢结构层。画面可连续水平环绕，俯仰角范围为 −85° 至 85°，也可以用两个角度滑块微调。滚轮、双指捏合或画面右下角的 ＋、− 可在 60% 至 300% 范围缩放。'),
         table(['操作','结果'], [['点击倍率','只恢复 100% 缩放，保留角度、分层和元件状态。'],['点击「复位」','恢复当前剖面的初始视角、分层、缩放与全部元件。'],['切换剖面再返回','本次页面中分别保留各剖面的视角、分层、缩放和元件状态。']], '剖面中的复位与保留'),
         note('剖面的分组和比例经过教学简化，取下元件不会改变整机课程、维修工单或主机托盘。请勿据此拆开真实密封部件。'),
-        image('11-board.png', '主板剖面的分层元件与说明面板', '点选一个元件查看用途，再用分层和旋转理解连接关系。')),
+        image('images/cutaways/air-cooler-cutaway-controls.png', '塔式风冷剖面的分层元件、视角和说明面板', '点选一个元件查看用途，再用分层和旋转理解连接关系。')),
       section('boot', '启动过程、速度与倒放',
         paragraph('「模拟试机」用于验证当前装配。「查看启动过程」打开可回看的采样窗口，打开后停在 0.000 s，需手动点「开始启动」。查看采样不会修改原工单或试机记录。'),
         list(['待机时可以选择回放速度，并调整线路等效电阻。范围为 5–70 mΩ，基准为 9 mΩ。','点「开始启动」后，观察阶段、电压、功耗与 CPU/GPU 温度。每 25 ms 采样一次。','拖动时间轴会暂停并定位。可以先定位到某一时刻，再观察相邻阶段的变化。','正放和倒放都支持 0.5×、1×、1.25×、1.5×、2×。例如定位到 6.500 s，再用 0.5× 倒放观察之前的状态。','点「倒放」从当前位置向前回看，点「正放」切回顺序播放。到第一帧或最后一帧会停止。最后一帧也可以直接倒放。','「重播」或「从头正放」从首帧正放，保留当前速度。关闭后重新打开会回到待机。'], true),
         paragraph('调整线路电阻会重算本次对比曲线。如果新的采样更短，时间轴会限制在新范围内。改变播放方向不会撤销拆装、维修、温度或损伤状态。'),
-        image('11-timeline.png', '启动过程的时间轴、阶段读数与线路电阻', '先开始启动，再通过时间轴、速度和方向定位观察。截图中的控件可能早于当前新增的倒放按钮。')),
+        image('images/experiments/startup-sequence-playback.png', '启动过程的时间轴、阶段读数与线路电阻', '先开始启动，再通过时间轴、速度和方向定位观察。')),
       section('diagnostics', '诊断操作、冷却与换件',
         paragraph('从右侧「诊断台 · 证据与假设」、自由试错的「观察记录」或进阶/挑战的「现场记录与假设」进入。先收集可验证的信息，再依据证据提出假设。'),
         table(['工具或操作','用途'], [['自检读码器','观察启动自检阶段与首先遇到的异常。'],['电源表','检查供电相关读数。'],['温度探头','查看 CPU、GPU 与箱内温度。'],['内存检测','检查内存相关装配与检测结果。'],['风扇检测','检查风扇安装、连接和运行条件。'],['检查单件','读取所选部件的状态与健康度。进阶和挑战通过主机点选取证。'],['记录观察','补记自己的发现，保存在本次练习记录中。'],['记录假设','选择引用证据和可疑部件，补充判断理由。']], '诊断台里的常用操作'),
@@ -108,7 +108,7 @@
         list(['机箱造型包括海景房、风道塔、木纹塔、涡轮塔、折面塔和远行箱。','灯光支持常亮、呼吸、双色渐变、流光与关闭。亮度范围为 0–100%，玻璃浓度为 0–65%。','变化速度有 5 档，对应每轮 8、6、4、3、2 秒。静态或关闭模式不需要速度设置。','系统开启减少动态效果时，动画灯光保持静态，速度控件可能不可用。','外观会单独保存到本机。「恢复默认」恢复外观默认设置，「完成」回到整机观察。']),
         note('外观造型和灯光不会改变教学尺寸、安装位置或运行实验的散热参数。清空练习存档会保留外观。')),
       section('troubleshooting', '遇到问题时',
-        table(['现象','可以尝试的操作'], [['部件拖不动或拆不下','阅读受阻提示，检查连接、卡扣、螺丝与遮挡面板。教学还需确认它是当前步骤。'],['托盘零件没有装上','单击卡片定位后重新拖动，松手进入特写，再完成安装手势。'],['看不到交互点','检查画面下方开关。挑战模式会强制隐藏，点选主机仍可操作。'],['试机修好一个问题又报另一个','试机按顺序显示首先遇到的异常。继续检查并再次验证。'],['恢复默认后仍然过热或损坏','实验恢复默认只改参数。修复散热、模拟冷却并按需虚拟换件。'],['三维画面不可用','确认浏览器启用 WebGL 2 和硬件加速。可用时先使用文字操作或入门模式。'],['窄屏找不到面板或入口','用顶部「模块」展开导航，再向下滚动查看操作面板和托盘。'],['截图和当前按钮不完全一致','截图来自已有 11 系列资源，用于定位区域。以本帮助的操作说明和当前界面为准。']], '常见问题'))
+        table(['现象','可以尝试的操作'], [['部件拖不动或拆不下','阅读受阻提示，检查连接、卡扣、螺丝与遮挡面板。教学还需确认它是当前步骤。'],['托盘零件没有装上','单击卡片定位后重新拖动，松手进入特写，再完成安装手势。'],['看不到交互点','检查画面下方开关。挑战模式会强制隐藏，点选主机仍可操作。'],['试机修好一个问题又报另一个','试机按顺序显示首先遇到的异常。继续检查并再次验证。'],['恢复默认后仍然过热或损坏','实验恢复默认只改参数。修复散热、模拟冷却并按需虚拟换件。'],['三维画面不可用','确认浏览器启用 WebGL 2 和硬件加速。可用时先使用文字操作或入门模式。'],['窄屏找不到面板或入口','用顶部「模块」展开导航，再向下滚动查看操作面板和托盘。'],['截图和当前按钮不完全一致','配图使用英文演示界面。以所选语言下的操作说明和当前界面为准。']], '常见问题'))
     ];
   }
 
@@ -124,22 +124,22 @@
         paragraph('Whole-PC view shows the complete machine so that you can learn its shape and component locations. Drag the background or machine to orbit, use the wheel or a two-finger pinch to zoom, and double-click the view to reset the camera. This view presents the complete exterior. Return to a workshop to continue its saved assembly state.'),
         table(['Module','What you can do'], [['Guided learning','Follow a component lesson or a full-PC disassembly and reassembly.'],['Free exploration','Choose your own order and learn from constraints and power-on results.'],['Fault repair','Collect evidence and fix beginner, intermediate or challenge tickets.'],['Runtime experiment','Adjust 15 parameters and observe power, airflow, temperature and virtual damage.'],['Structural sections','Explore 10 internal assemblies, select parts and remove or restore them.'],['Appearance','Customize the case, colors, glass and lighting.']], 'Choose a module for your goal'),
         paragraph('The navigation rail is on the left on wide screens. On a narrow screen, use the Modules button at the top. The controls and tray may appear below the machine, so scroll down to reach them.'),
-        image('help-en/whole-pc-navigation.svg', 'Whole-PC navigation diagram with the complete machine and module rail', 'Diagram: orbit the machine, choose a module, and scroll to controls below the work area.')),
+        image('images/overview/pc-overview.png', 'PC Overview with the complete machine and module rail', 'Orbit the machine, choose a module, and scroll to controls below the work area.')),
       section('guided', 'Guided learning',
         paragraph('Use the lesson selector to choose a component, such as the graphics card or memory, or the full-PC lesson that removes the machine to its frame and then rebuilds it. The side panel shows the current action, instructions and progress. Complete that step before moving on.'),
         list(['Hint explains the current action and gesture.','Hands-on operation opens a close-up. You can also select the current component or its focus control.','Quick complete performs the current permitted action. Tray reassembly still follows the positioning and manual installation steps shown by the interface.','Disconnect cables and release latches and fasteners before moving the main part. Follow any message explaining an obstruction.','The full-PC lesson removes the machine to its frame, then guides reassembly, including other parts and panels that still need to be restored.','Select Simulate power-on at the end. A lesson passes when the power-on check succeeds and the required removal and reassembly have restored the original configuration.']),
         paragraph('Undo returns to the previous undoable state. Reset restarts the current exercise. Each lesson retains its own progress when you switch lessons.'),
-        image('help-en/guided-screw-closeup.svg', 'Guided-learning diagram showing a screw close-up and the current step', 'Diagram: read the current step, then complete the guided screw close-up.')),
+        image('images/assembly/guided-gpu-lesson.png', 'Guided Tutorial with the current graphics-card lesson step', 'Read the current step, then open the manual close-up.')),
       section('free', 'Free exploration',
         paragraph('Free exploration lets you choose the order. Select a component category, then use a text action or a close-up on the machine. Mechanical constraints still apply. A connected cable, locked latch, fastener or blocking panel can prevent removal.'),
         list(['Available actions lists the operations allowed by the current assembly state.','Open service panels when you need access. Follow the tray and close-up instructions to reinstall them later.','Simulate power-on checks the current configuration. It reports the first issue encountered, so check again after each correction.','Observation record collects assembly, power-on and runtime events, and lets you add your own observations.','Reset returns this exercise to its starting state. Repair difficulty levels, random tickets and scoring are in Fault repair.']),
-        image('help-en/free-exploration.svg', 'Free-exploration diagram with component categories, actions and an obstruction message', 'Diagram: choose an available action, follow constraints, and verify the result.')),
+        image('images/assembly/free-exploration-cpu.png', 'Free Exploration with processor actions and interaction points', 'Choose an available action, follow constraints, and verify the result.')),
       section('repair', 'Three repair difficulty levels',
         paragraph('Choose a difficulty and a ticket. Begin with a power-on check or an inspection, collect evidence, record a hypothesis, then make a repair. A ticket can contain several faults, and the next issue may appear only after the first is fixed.'),
         table(['Level','How you work','Interaction markers'], [['Beginner','Component selection, inspection lists and diagnostic instruments remain available.','Can be switched on or off.'],['Intermediate','The side-panel component selector and inspection list are hidden. Select parts on the machine to gather evidence.','Can be switched on or off.'],['Challenge','The side-panel component selector and inspection list are hidden. Locate issues by observing, orbiting and selecting parts.','Forced off. The toggle is hidden too.']], 'Assistance available at each level'),
         paragraph('In intermediate and challenge tickets, select components on the machine before opening Field record and hypotheses. Suspect choices come from objects you have inspected. Cite evidence and record your hypothesis before repairing to build a supported reasoning record.'),
         list(['Next ticket switches among fixed tickets at the current level. Each retains its own progress.','Random repair lets you choose a difficulty and problem number. The same pair recreates the same problem. Starting a new random ticket replaces the random-ticket progress.','Run Simulate power-on after repairing. Once verification passes, Repair review shows the score, supported evidence and comparisons with archived attempts.','Hints, blocked attempts and unnecessary actions affect scoring. If WebGL 2 is unavailable, use available text actions and beginner practice.']),
-        image('help-en/repair-evidence.svg', 'Repair and evidence diagram linking inspected readings to a recorded hypothesis', 'Diagram: collect evidence on the machine, cite it, then record a supported hypothesis.')),
+        image('images/diagnostics/repair-challenge-no-display.png', 'Challenge repair ticket with incomplete drive installation', 'Collect evidence on the machine, cite it, then record a supported hypothesis.')),
       section('gestures', 'Orbit, tilt, zoom and close-ups',
         table(['Where','Mouse or touch action'], [['Whole machine','Drag to orbit and use the wheel or a two-finger pinch to zoom. The workshop also has plus, minus and camera-reset controls.'],['Component close-up','Drag from the solid point along the marked path to the hollow circle, then release to confirm. Move latches along the short arrow.'],['Screw close-up','Turn counterclockwise to loosen and clockwise to tighten. You can turn in several strokes.'],['Structural section','Dragging right decreases the horizontal angle. Drag down to look from above, up to look underneath, or diagonally to change both angles.'],['Cancel a close-up','Press Esc or use the close-up exit button. An unfinished installation is not committed.']], 'Common gestures'),
         paragraph('Interaction markers controls the helper points on the machine. Turning it off leaves model selection available. Guided learning marks the current step. Other supported modes filter points using the actual assembly state. Challenge hides points, seat rings and alignment feedback. Your previous marker preference returns when you leave challenge.'),
@@ -148,7 +148,7 @@
         paragraph('Stored parts appear in the tray below the machine with their names and 3D previews. Move the pointer sideways over a card to change the preview angle, or focus the card and press the left or right arrow key. Pointer-driven preview rotation is disabled when the system prefers reduced motion.'),
         list(['Click a tray card to locate its installation seat. Zoom out or reset the view if necessary.','Hold the card and drag it to the machine. With helpers visible, line up with the seat ring and release when alignment is confirmed. On touchscreens, swipe sideways to browse the tray and drag upward to pick up a part.','Releasing at the seat opens a close-up. Tighten a screw clockwise around its ring. For other parts, follow the dotted path from the solid point to the hollow circle.','Reach the end and release to confirm. The part leaves the tray and one undoable operation is added.','A missed drop, Esc, leaving the close-up or an interrupted touch keeps an unfinished part in the tray. Resolve any access or assembly obstruction and try again.'], true),
         paragraph('You can also select an empty screw hole to open the tightening close-up. Guided lessons allow only the part required by the current step. Structural sections use a separate observation tray that does not alter the whole-PC workshop.'),
-        image('help-en/tray-two-stage-installation.svg', 'Two-stage tray installation diagram showing seat alignment and a close-up gesture', 'Diagram: place the tray part at its seat, then finish the close-up gesture to commit reassembly.')),
+        image('images/assembly/removed-parts-tray.png', 'Parts tray with named 3D previews of removed components', 'Place the tray part at its seat, then finish the close-up gesture to commit reassembly.')),
       section('experiment', 'Runtime experiments and 15 parameters',
         paragraph('Runtime experiments use the current exercise assembly. Check power, connections and cooling, then select Start experiment. The mint line shows CPU temperature and the purple line shows GPU temperature. Readouts also show input power and effective airflow. Blue arrows indicate intake and orange arrows indicate exhaust.'),
         table(['Group','Parameter','Range and default','What to observe'], [
@@ -170,19 +170,19 @@
         ], 'Four groups of adjustable parameters'),
         list(['Hold other settings steady and change one parameter at a time. For example, keep load fixed and increase filter blockage to compare airflow and temperature.','Select GPU follows CPU load to restore linked loads.','Pause experiment stops sampling and you can continue later. Switching modules also stops a running experiment.','Clear chart clears the plot and readouts. Residual heat and damage remain.','Restore defaults resets the 15 parameters and load link. Existing curves, residual heat and virtual damage remain.']),
         note('Overheating can trigger a protection stop and accumulate virtual damage. Restore cooling first, use the diagnostic cooldown action, and replace damaged virtual parts if needed. Values and timing are educational estimates.'),
-        image('help-en/runtime-experiment.svg', 'Runtime experiment diagram with controls, airflow and temperature curves', 'Diagram: start the experiment, change one parameter, and compare the response.')),
+        image('images/experiments/airflow-experiment.png', 'Runtime experiment with controls, airflow and temperature curves', 'Start the experiment, change one parameter, and compare the response.')),
       section('sections', 'Ten structural sections',
         paragraph('Open Structural sections and use the tabs to choose an assembly. Select a model part or a list entry to read its purpose. Remove, reinstall or isolate a selected part, and restore removed items from the independent observation tray.'),
         table(['Section','Suggested focus'], [['Power supply','Input, conversion, output and cooling. Real power supplies can retain dangerous voltage and should stay closed.'],['Liquid cooling','Cold plate, pump, radiator and the outgoing and return paths.'],['Graphics card','GPU, memory, PCB, heatpipes and cooling fins.'],['CPU','Metal lid, internal thermal layer, compute die, substrate and contacts.'],['Memory','DRAM, SPD chip, edge contacts and the keyed notch.'],['SSD','Controller, DRAM cache, NAND flash and the M.2 connector.'],['Fan','Blades, magnetic ring, bearings, stator coils and speed-control circuit.'],['Motherboard','CPU socket, memory slots, PCIe, M.2, power and rear I/O.'],['Hard drive','Platters, spindle motor, head arms, voice coil and rear controller. Keep real drives closed.'],['Tower air cooler','The heat path through the base, heatpipes, fins and fan.']], 'Ten assemblies to inspect'),
         paragraph('Layer spacing separates or closes the structural layers. Orbit continuously around the model and tilt from −85° to 85°. Use the horizontal-angle and tilt sliders for fine adjustment. The wheel, a two-finger pinch or the plus and minus controls zoom from 60% to 300%.'),
         table(['Action','Result'], [['Select the percentage','Restores only 100% zoom. Angles, spacing and part state stay unchanged.'],['Select Reset','Restores the current section camera, layer spacing, zoom and all its parts.'],['Switch sections and return','Each section retains its own angles, spacing, zoom and part state within the current page session.']], 'Reset and retained state'),
         note('Grouping and proportions are simplified for teaching. Section operations do not change lessons, repair tickets or the main parts tray. Keep real sealed components closed.'),
-        image('help-en/motherboard-cutaway.svg', 'Motherboard cutaway diagram with separated layers and labeled connections', 'Diagram: select a layer, adjust spacing and angles, and trace the connection paths.')),
+        image('images/cutaways/air-cooler-cutaway-controls.png', 'Tower air-cooler cutaway with layers, angle controls, and component descriptions', 'Select a layer, adjust spacing and angles, and trace the heat-transfer path.')),
       section('boot', 'Startup playback, speed and reverse',
         paragraph('Simulate power-on verifies the current assembly. View startup process opens a sampling window that waits at 0.000 s until you select Start boot. Playback does not change the original ticket or power-on record.'),
         list(['Before starting, choose a playback speed and adjust line resistance if desired. Resistance ranges from 5 to 70 mΩ with a 9 mΩ baseline.','Select Start boot to observe stages, voltage, power and CPU/GPU temperatures. Samples are taken every 25 ms.','Dragging the timeline pauses playback and seeks to a time so that you can inspect nearby stage changes.','Both directions support 0.5×, 1×, 1.25×, 1.5× and 2×. For example, seek to 6.500 s and reverse at 0.5× to inspect the preceding state.','Reverse plays backward from the current position. Forward restores chronological playback. Playback stops at either end, and you can reverse directly from the final frame.','Replay or Forward from start begins at the first frame in the forward direction and keeps the selected speed. Closing and reopening the window returns it to standby.'], true),
         paragraph('Changing line resistance recalculates this comparison. If the new sample is shorter, the timeline is clamped to its range. Changing playback direction does not undo assembly, repairs, temperature or damage.'),
-        image('help-en/startup-playback.svg', 'Startup playback diagram with stages, timeline seeking and reverse controls', 'Diagram: start boot, seek to a stage, and inspect it in forward or reverse playback.')),
+        image('images/experiments/startup-sequence-playback.png', 'Startup playback with stages, timeline seeking and reverse controls', 'Start boot, seek to a stage, and inspect it in forward or reverse playback.')),
       section('diagnostics', 'Diagnostics, cooldown and replacement',
         paragraph('Open Diagnostic desk and evidence, Observation record in free exploration, or Field record and hypotheses in intermediate and challenge repairs. Gather verifiable information before recording a hypothesis.'),
         table(['Tool or action','Purpose'], [['POST reader','Inspect the startup self-test stage and first detected issue.'],['Power meter','Inspect power-related readings.'],['Temperature probe','Read CPU, GPU and internal case temperatures.'],['Memory test','Check memory installation and test results.'],['Fan test','Check fan mounting, connections and operating conditions.'],['Inspect component','Read the selected part state and health. Intermediate and challenge gather this evidence by selecting the machine.'],['Record observation','Add a finding to the current exercise record.'],['Record hypothesis','Choose cited evidence and a suspect, then optionally explain your reasoning.']], 'Common diagnostic actions'),
@@ -198,13 +198,13 @@
         list(['Case styles include dual-glass panorama, mesh airflow tower, wood-trim tower, turbine tower, faceted tower and travel case.','Lighting modes are steady, breathing, two-color gradient, wave and off. Brightness ranges from 0 to 100%, and glass tint from 0 to 65%.','Five animation speeds correspond to 8, 6, 4, 3 or 2 seconds per cycle. Static and off modes do not use the speed control.','When the system prefers reduced motion, animated lighting stays still and the speed control may be unavailable.','Appearance saves separately on this device. Restore defaults resets appearance, and Done returns to Whole-PC view.']),
         note('Case styling and lighting do not change teaching dimensions, installation locations or runtime cooling parameters. Clearing exercise saves preserves appearance.')),
       section('troubleshooting', 'When something gets stuck',
-        table(['What you see','What to try'], [['A component will not move','Read the obstruction message and check cables, latches, screws and panels. In a lesson, confirm it is the current step.'],['A tray part did not install','Click its card to locate the seat, drag again, release into the close-up and complete the installation gesture.'],['No interaction markers','Check the toggle below the view. Challenge hides markers, but model selection remains available.'],['Another fault appears after a repair','Power-on reports the first issue encountered. Continue inspecting and verify again.'],['Heat or damage remains after restoring defaults','Runtime defaults change parameters only. Restore cooling, simulate cooldown and replace damaged virtual parts as needed.'],['The 3D view is unavailable','Check WebGL 2 and hardware acceleration in the browser. Use available text controls or beginner practice meanwhile.'],['Controls are missing on a small screen','Open Modules at the top and scroll down to the panel and tray.'],['The illustration differs from the page','The English diagrams simplify the layout to explain an operation. Follow the written instructions and the current interface.']], 'Common questions'))
+        table(['What you see','What to try'], [['A component will not move','Read the obstruction message and check cables, latches, screws and panels. In a lesson, confirm it is the current step.'],['A tray part did not install','Click its card to locate the seat, drag again, release into the close-up and complete the installation gesture.'],['No interaction markers','Check the toggle below the view. Challenge hides markers, but model selection remains available.'],['Another fault appears after a repair','Power-on reports the first issue encountered. Continue inspecting and verify again.'],['Heat or damage remains after restoring defaults','Runtime defaults change parameters only. Restore cooling, simulate cooldown and replace damaged virtual parts as needed.'],['The 3D view is unavailable','Check WebGL 2 and hardware acceleration in the browser. Use available text controls or beginner practice meanwhile.'],['Controls are missing on a small screen','Open Modules at the top and scroll down to the panel and tray.'],['The screenshot differs from the page','Screenshots show English demonstration states. Follow the written instructions and current interface.']], 'Common questions'))
     ];
   }
 
   const strings = {
-    zh: { title: 'OpenPC Lab · 图文帮助', close: '关闭', lead: '从认识整机到独立检修，按自己的节奏练习。', contents: '帮助目录', language: '帮助语言', count: '个主题', read: '阅读说明', screenshot: '截图用于定位功能，文字说明对应当前操作。', top: '回到开头' },
-    en: { title: 'OpenPC Lab · Illustrated help', close: 'Close', lead: 'Learn the complete machine, then practice assembly and repair at your own pace.', contents: 'Contents', language: 'Help language', count: 'topics', read: 'Reading guide', screenshot: 'Diagrams illustrate features. The written instructions describe current behavior.', top: 'Back to top' }
+    zh: { title: 'OpenPC Lab · 图文帮助', close: '关闭', lead: '从认识整机到独立检修，按自己的节奏练习。', contents: '帮助目录', language: '帮助语言', count: '个主题', read: '阅读说明', screenshot: '配图使用英文演示界面，文字说明随帮助语言切换。', top: '回到开头' },
+    en: { title: 'OpenPC Lab · Illustrated help', close: 'Close', lead: 'Learn the complete machine, then practice assembly and repair at your own pace.', contents: 'Contents', language: 'Help language', count: 'topics', read: 'Reading guide', screenshot: 'Screenshots show the English interface. Instructions follow the selected language.', top: 'Back to top' }
   };
 
   const styles = [
@@ -250,7 +250,7 @@
     '#oplHelp td{background:#101e2b}',
     '#oplHelp figure{margin:20px 0 0;border:1px solid #344e60;border-radius:12px;overflow:hidden;background:#0b1722}',
     '#oplHelp .oplHelpImageLink{display:block}',
-    '#oplHelp img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#09131d}',
+    '#oplHelp img{display:block;width:100%;height:auto;object-fit:contain;background:#09131d}',
     '#oplHelp [hidden]{display:none!important}',
     '#oplHelp figcaption{padding:10px 13px;font-size:12px;line-height:1.65;color:#aac2d5}',
     '#oplHelp a{color:#88e9ce;text-decoration:underline;text-underline-offset:3px}',

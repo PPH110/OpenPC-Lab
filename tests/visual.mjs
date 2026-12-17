@@ -6,6 +6,7 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 
 const root=fs.realpathSync(fileURLToPath(new URL('..',import.meta.url)));
+const captureRoot=path.join(root,'artifacts','screenshots','visual');
 const require=createRequire(import.meta.url);
 const pw=require.resolve('playwright-core',{paths:[path.join(root,'.verify-render-v09'),root]});
 const edge=process.env.EDGE_PATH||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
@@ -26,11 +27,15 @@ try{
  await page.goto(url.href);
  await page.evaluate(()=>document.getElementById('tourLater')?.click());
  await page.waitForFunction(()=>typeof window.compareDrawMode==='function');
- const click=selector=>page.locator(selector).click({timeout:7000});
- const shot=async (id,fullPage=false)=>{
-  const bytes=await page.screenshot({fullPage,animations:'disabled',...(process.argv.includes('--capture')?{path:path.join(root,'docs','09-'+id+'.png')}:{})});
-  assert(bytes.length>15000,`blank screenshot: ${id}`);
- };
+  const click=selector=>page.locator(selector).click({timeout:7000});
+  const shot=async (id,fullPage=false)=>{
+   const capture=process.argv.includes('--capture'),locale=await page.evaluate(()=>window.I18n?.locale());
+   try{
+    if(capture){fs.mkdirSync(captureRoot,{recursive:true});await page.evaluate(()=>I18n.setLocale('en',false));await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))))}
+    const bytes=await page.screenshot({fullPage,animations:'disabled',...(capture?{path:path.join(captureRoot,id+'.png')}:{})});
+    assert(bytes.length>15000,`blank screenshot: ${id}`);
+   }finally{if(capture&&locale)await page.evaluate(lang=>I18n.setLocale(lang,false),locale)}
+  };
  const compare=async label=>{
   await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true)))));
   const result=await page.evaluate(()=>{

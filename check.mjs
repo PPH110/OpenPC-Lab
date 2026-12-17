@@ -1,4 +1,4 @@
-// Node 22+ and Microsoft Edge. --preview and --workshop are opt-in documentation captures.
+// Node 22+ and Microsoft Edge. Optional captures stay separate from curated documentation.
 import fs from 'node:fs';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -7,6 +7,8 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 const root=fileURLToPath(new URL('.',import.meta.url));
+const captureRoot=path.join(root,'artifacts','screenshots');
+const writeCapture=(group,name,data)=>{const target=path.join(captureRoot,group);fs.mkdirSync(target,{recursive:true});fs.writeFileSync(path.join(target,name+'.png'),Buffer.from(data,'base64'))};
 const dir=fs.mkdtempSync(path.join(root,'.edge-check-'));
 const browser=spawn(process.env.EDGE_PATH||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless=new','--no-first-run','--disable-extensions','--disable-background-networking','--remote-debugging-port=0','--enable-unsafe-swiftshader','--use-angle=swiftshader','--user-data-dir='+dir,'--disk-cache-dir='+path.join(dir,'cache'),'about:blank'],{stdio:'ignore',env:{...process.env,TEMP:dir,TMP:dir,TMPDIR:dir}});
 let socket,seq=0;
@@ -21,8 +23,16 @@ try{
  const run=async expression=>{const m=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(m.exceptionDetails)throw Error(m.exceptionDetails.exception?.description||JSON.stringify(m.exceptionDetails));if(errors.length)throw Error(errors.join('\n'));return m.result.value};
  const until=async condition=>{for(let i=0;i<100;i++){if(await run(condition))return;await wait(120)}
   if(tourTest){console.log('TOUR TIMEOUT',await run(`(()=>{const card=$('tourCard'),r=card?.getBoundingClientRect(),n=$('tourNext')?.getBoundingClientRect();return {page,step:$('lab-tour')?.dataset.step,collapsed:$('lab-tour')?.dataset.collapsed,card:r?{x:r.x,y:r.y,w:r.width,h:r.height,scroll:card.scrollTop}:null,next:n?{x:n.x,y:n.y,w:n.width,h:n.height}:null,scrollY,active:document.activeElement?.id,trace:window.__tourClickTrace}})()`));await preview('tour-failure')}throw Error('Timed out: '+condition)};
- const capture=async id=>{if(!process.argv.includes('--workshop'))return;await run('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(root,'docs','08-'+id+'.png'),Buffer.from(shot.data,'base64'))};
- const preview=async name=>{if(!process.argv.includes('--current'))return;await wait(340);const img=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(root,'docs','15-'+name+'.png'),Buffer.from(img.data,'base64'))};
+ async function screenshot(group,name,options={}){
+  const locale=await run(`window.I18n?.locale()`);
+  try{
+   if(locale&&locale!=='en')await run(`I18n.setLocale('en',false)`);
+   await run('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
+   writeCapture(group,name,(await send('Page.captureScreenshot',{format:'png',...options})).data);
+  }finally{if(locale&&locale!=='en')await run(`I18n.setLocale(${JSON.stringify(locale)},false)`)}
+ }
+ const capture=async id=>{if(process.argv.includes('--workshop'))await screenshot('workshop',id)};
+ const preview=async name=>{if(!process.argv.includes('--current'))return;await wait(340);await screenshot('current',name)};
  // All save operations in this suite use this run's isolated profile.
  async function checkControls(width){
   await run(`$('modes').children[0].click();$('reset').click();$('journal').click()`);
@@ -108,7 +118,7 @@ try{
   }
   await until(`!$('lab-tour')`);assert.equal(await run('snapshot()'),before,'tutorial must preserve the original ticket');assert.equal(await run('localStorage.getItem(storageKey)'),before);
   await identify('#help');await until(`!!$('oplHelp')&&dialog.open`);assert.equal(await run(`document.querySelectorAll('[data-help-section]').length`),14);
-  assert(await run(`Array.from(document.querySelectorAll('#oplHelp img')).every(img=>img.src.includes('/help-en/'))`),'English pictures');
+   assert(await run(`Array.from(document.querySelectorAll('#oplHelp img')).every(img=>img.src.includes('/docs/images/')&&img.src.endsWith('.png')&&!img.src.endsWith('-zh.png'))`),'English screenshots');
   await run(`document.querySelectorAll('#oplHelp img').forEach(img=>img.loading='eager')`);await until(`Array.from(document.querySelectorAll('#oplHelp img')).every(img=>img.complete&&img.naturalWidth>0)`);
   assert(await run(`(()=>{const toc=document.querySelector('#oplHelp .oplHelpToc'),content=document.querySelector('#oplHelp .oplHelpContent');const a=toc.getBoundingClientRect(),b=content.getBoundingClientRect(),list=toc.querySelector('.oplHelpTocItems'),buttons=Array.from(toc.querySelectorAll('[data-help-target]')),widths=buttons.map(el=>el.getBoundingClientRect().width);return a.height>40&&(innerWidth>720||a.bottom<=b.top+1&&getComputedStyle(list).display==='flex'&&Math.min(...widths)>105&&list.scrollWidth>list.clientWidth)})()`),'help topic chips must stay readable and scroll horizontally');
   await run(`document.querySelector('[data-help-target=overview]').click()`);await preview('help-en-'+width);
@@ -128,13 +138,13 @@ try{
   if(tourTest){await checkTour(width);continue}
   if(process.argv.includes('--controls')){await checkControls(width);continue}
  const size=await run('[document.documentElement.scrollWidth,document.documentElement.scrollHeight,document.querySelector("#view canvas")?.width]');console.log(width,size);assert(size[0]<=width&&size[2]>200);
- if(process.argv.includes('--preview')){const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:size[1],scale:1}});fs.writeFileSync(path.join(root,'docs',width>900?'desktop.png':'mobile.png'),Buffer.from(shot.data,'base64'))}
+  if(process.argv.includes('--preview'))await screenshot('preview',width>900?'overview-desktop':'overview-narrow',{captureBeyondViewport:true,clip:{x:0,y:0,width,height:size[1],scale:1}});
   assert(await run(`page==='gallery'&&!document.querySelector('aside').offsetWidth&&!document.querySelector('.tray').offsetWidth&&!!window.colorScene`));
   assert(await run(`openPCStats().batches.active&&openPCStats().render.calls<500`),'batch rendering on gallery');
   await run(`$('design').click();$('presets').children[1].click();$('type').value='mesh';$('type').dispatchEvent(new Event('input'))`);
   assert(await run(`styleSettings.type==='mesh'&&JSON.parse(localStorage.getItem(studioKey)).gpu==='#f9faff'`));
   const lightBg=await run(`getComputedStyle(stage).backgroundColor`);await run(`$('presets').children[2].click()`);assert.notEqual(await run(`getComputedStyle(stage).backgroundColor`),lightBg);await wait(550);
-  if(width>900&&process.argv.includes('--preview'))fs.writeFileSync(path.join(root,'docs','studio.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+   if(width>900&&process.argv.includes('--preview'))await screenshot('preview','appearance');
   assert(await run(`$('type').length>=6&&$('presets').children.length>=12&&$('lightMode').length===5`));
   await run(`$('lightMode').value='breath';$('lightMode').dispatchEvent(new Event('input'));$('type').value='prism';$('type').dispatchEvent(new Event('input'))`);
   assert(await run(`styleSettings.type==='prism'&&JSON.parse(localStorage.getItem(studioKey)).lightMode==='breath'`));
@@ -184,7 +194,7 @@ try{
      assert(await run(`!endExperiment&&session.record.events.at(-1).kind==='heat'`));
      await run(`$('startLab').click()`);await until(`session.condition.elapsed>${t}`);
     }
-    if(process.argv.includes('--preview'))fs.writeFileSync(path.join(root,'docs',id+'.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+     if(process.argv.includes('--preview'))await screenshot('preview',id);
    }
    assert(await run(`(()=>{setPage('bench');$('journal').click();$('bootStart').click();const count=$('report').querySelectorAll('tbody tr').length;$('resistor').value='46';$('resistor').oninput();const msg=$('report').textContent;$('close').click();return count===6&&msg.includes('欠压')&&diagnose(session.s).code==='OK'})()`));
    assert(await run(`(()=>{const b={k:'test',lo:[-1,-1,4],hi:[1,1,7]},v=new THREE.Vector3(0,0,5);const t=Dynamics.sweep([0,0,0],[1,1,1],[0,0,10],[b]);return t.limit===.3&&Dynamics.project(v,b,1)&&!Dynamics.project(v,b,1)&&v.distanceTo(new THREE.Vector3(0,0,5))===2&&Dynamics.project(v.set(0,0,4.5),b,1)&&v.z===3&&Dynamics.torque('a',0,true)>Dynamics.torque('a',1,true)})()`));
@@ -255,7 +265,7 @@ try{
   async function gesture(k,miss=false,opened=false,asTouch=false){
    const [x,y,x1,y1,rotate]=await run(`(()=>{ if(!${opened}){if(needsPlacement('${k}'))$('focus-${k}').click();else $('manual').click()}const p=$('hand'),r=p.getBoundingClientRect();if(p.hidden)throw Error('missing focus '+${JSON.stringify(k)});const [a,b]=[...p.querySelectorAll('circle')].map(c=>[c.cx.baseVal.value+r.left,c.cy.baseVal.value+r.top]);return [...b,...a,session.s['${k}']?-1:1]})()`);
    const turn=await run(`catalog['${k}'].kind==='screw'`),N=turn?8:3;
-   if(width>900&&process.argv.includes('--preview')&&['a','p','l','g','v','stand'].includes(k)&&rotate===-1&&!miss){const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(root,'docs',({a:'driver',stand:'stand',p:'connector',l:'latch',g:'card',v:'video'})[k]+'.png'),Buffer.from(shot.data,'base64'))}
+    if(width>900&&process.argv.includes('--preview')&&['a','p','l','g','v','stand'].includes(k)&&rotate===-1&&!miss)await screenshot('preview',({a:'screw-closeup',stand:'gpu-support',p:'power-connector',l:'pcie-latch',g:'graphics-card',v:'display-cable'})[k]);
    const emit=(type,px,py)=>asTouch?touch(({mousePressed:'touchStart',mouseMoved:'touchMove',mouseReleased:'touchEnd'})[type],type==='mouseReleased'?[]:[[px,py]]):mouse(type,px,py);
    await emit('mousePressed',x,y);
    for(let i=1;i<=N;i++){let t=i/N,angle=rotate*t*2*Math.PI;await emit('mouseMoved',turn?x1+(x-x1)*Math.cos(angle):x+(x1-x)*t,turn?y1+(x-x1)*Math.sin(angle):y+(y1-y)*t+(miss?t*56:0))}
@@ -283,7 +293,7 @@ try{
     count++;
     if(count===77){assert(await run('keys.every(k=>!session.s[k]) && session.out'));
      const emptyModels=await run(`Array.from($('bins').children).filter(b=>{const c=b.querySelector('canvas');return !c||!c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)}).map(b=>b.id)`);assert.deepEqual(emptyModels,[],'blank tray models');assert.equal(await run(`$('bins').children.length`),59);
-     if(process.argv.includes('--preview'))fs.writeFileSync(path.join(root,'docs','frame.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'))}
+      if(process.argv.includes('--preview'))await screenshot('preview','empty-frame')}
    }
    assert.equal(count,151);assert(await run('restored()'));console.log('PASS: full teardown and rebuild',count);
    await run("course='gpu';select(0,true)");
