@@ -4,7 +4,7 @@
 
 An offline, browser-based 3D workshop with **English and Chinese interfaces**, guided lessons, free exploration, and evidence-based troubleshooting.
 
-**Version 0.15** · [Documentation](<docs/README.md>) · [User guide](<docs/guides/user-guide.md>) · [Screenshot gallery](<docs/guides/gallery.md>) · [MIT license](<LICENSE>)
+**Version 0.15** · [Documentation](<docs/README.md>) · [User guide](<docs/guides/user-guide.md>) · [MIT license](<LICENSE>)
 
 ## Download, extract, and open
 
@@ -73,7 +73,7 @@ Explore the power supply, liquid cooler, graphics card, CPU, RAM, NVMe SSD, fan,
 
 ![Motherboard structural cutaway with selectable layers and orbit controls](<docs/images/cutaways/motherboard-connections-cutaway.png>)
 
-Cutaway state is temporary and separate from assembly exercises. [See all ten cutaways and the full gallery](<docs/guides/gallery.md#structural-cutaways>).
+Cutaway state is temporary and separate from assembly exercises.
 
 ### Make the workshop your own
 

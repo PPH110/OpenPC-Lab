@@ -35,11 +35,11 @@ function checkCase(file){
  const part=path.basename(file);assert(fs.readdirSync(path.dirname(file)).includes(part),'Incorrect filename case '+relative(file));
  if(path.dirname(file)!==root)checkCase(path.dirname(file));
 }
-const galleryImages=new Set(),readmeImages=new Set();
+const readmeImages=new Set();
 let linkCount=0,externalCount=0;
 for(const file of markdown){
  const text=read(file),label=relative(file),plain=withoutFences(text);
- const pageImages=label==='docs/guides/gallery.md'?galleryImages:label==='README.md'?readmeImages:null;
+ const pageImages=label==='README.md'?readmeImages:null;
  assert.doesNotMatch(text,/[\u3400-\u9fff]/u,'English documentation '+label);
  assert.doesNotMatch(text,/file:\/\/\/|\b[A-Za-z]:[\\/]|\/Users\/|\/home\/|\\\\[^\s\\]+\\/i,'Personal or absolute filesystem path '+label);
  assert.doesNotMatch(text,/(?:github_pat_|gh[pousr]_|glpat-)[A-Za-z0-9_\-]{15,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,'Credential '+label);
@@ -64,12 +64,10 @@ for(const file of markdown){
   if(fragment&&target.endsWith('.md'))assert(slugs(read(target)).has(decodeURIComponent(fragment)),'Missing heading '+label+' -> '+value);
  }
 }
-assert.equal(galleryImages.size,images.length,'The gallery must include every screenshot once');
 const hashes=new Map();
 for(const file of images){
  const buffer=fs.readFileSync(file),label=relative(file);assert.equal(buffer.subarray(0,8).toString('hex'),'89504e470d0a1a0a',label);
  assert.match(path.basename(file),/^[a-z0-9]+(?:-[a-z0-9]+)*\.png$/,'Semantic screenshot name '+label);
- assert(galleryImages.has(label),'Screenshot missing from gallery '+label);
  const digest=createHash('sha256').update(buffer).digest('hex');
  assert(!hashes.has(digest),'Duplicate PNGs: '+hashes.get(digest)+' and '+label);
  hashes.set(digest,label);
@@ -105,4 +103,4 @@ assert.match(read(path.join(root,'vendor','THREE-LICENSE.txt')),/three\.js autho
 assert.match(read(path.join(root,'LICENSE')),/MIT License/);
 assert(read(path.join(root,'.gitignore')).includes('/artifacts/'),'Ignore generated artifacts');
 for(const file of ['check.mjs','bench.mjs','tests/visual.mjs'])assert.doesNotMatch(read(path.join(root,file)),/path\.join\(root,'docs'/,'Generated output must stay outside curated docs');
-console.log('PASS',markdown.length,'English Markdown documents,',linkCount,'local links,',externalCount,'external links skipped,',hashes.size,'unique gallery PNGs,',readmeImages.size,'README images, bilingual help and runtime licenses');
+console.log('PASS',markdown.length,'English Markdown documents,',linkCount,'local links,',externalCount,'external links skipped,',hashes.size,'unique PNGs,',readmeImages.size,'README images, bilingual help and runtime licenses');

@@ -1,6 +1,6 @@
 # User guide
 
-[Documentation](<../README.md>) · [Screenshot gallery](<gallery.md>) · [Project overview](<../../README.md>)
+[Documentation](<../README.md>) · [Project overview](<../../README.md>)
 
 ## Open the workshop
 
@@ -144,7 +144,7 @@ Playback does not change the practice or undo a repair. Closing and reopening re
 
 Select a group to read its purpose, remove or reinstall it, isolate it, or undo. Layer spacing separates the structure. Drag horizontally for continuous orbit and vertically for tilt between −85° and 85°. Zoom ranges from 60–300%. Selecting the percentage resets only zoom. Reset restores the entire current cutaway.
 
-Each assembly keeps its camera and part state during the current page session. Reloading clears these temporary cutaway states. Whole-PC progress is separate. [View the cutaway gallery](<gallery.md#structural-cutaways>).
+Each assembly keeps its camera and part state during the current page session. Reloading clears these temporary cutaway states. Whole-PC progress is separate.
 
 ## Customize appearance
 

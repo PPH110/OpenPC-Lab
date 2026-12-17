@@ -25,7 +25,7 @@ node tests/tray.mjs
 node tests/documentation.mjs
 ```
 
-The documentation check validates local Markdown links, heading anchors, language, selected privacy patterns, PNG metadata, help assets, and required distribution files. It checks that the gallery shows each image once and flags byte-identical PNGs even when their names differ. Review different crops of the same scene visually.
+The documentation check validates local Markdown links, heading anchors, language, selected privacy patterns, PNG metadata, help assets, and required distribution files. It also validates the PNG containers and flags byte-identical images, even when their names differ. Review different crops of the same scene visually.
 
 ## Coverage
 
@@ -56,13 +56,13 @@ Tests use an independent temporary profile under the project and clean it after 
 
 ### Capture output
 
-Add `--current`, `--preview`, or `--workshop` to write browser captures under `artifacts/screenshots`, separated by test mode. Captures use the English interface. These directories are ignored by Git and are not automatically copied into the curated gallery.
+Add `--current`, `--preview`, or `--workshop` to write browser captures under `artifacts/screenshots`, separated by test mode. Captures use the English interface. These directories are ignored by Git and are not automatically copied into the retained screenshots under `docs/images/`.
 
 ```sh
 node check.mjs --tour --current
 ```
 
-Review a capture before deliberately replacing a curated screenshot. Keep the gallery, Markdown, and help references consistent when renaming images.
+Review a capture before deliberately replacing a curated screenshot. Keep Markdown and help references consistent when renaming images.
 
 ## Optional visual comparison
 
